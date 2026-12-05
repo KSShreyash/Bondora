@@ -8,6 +8,7 @@ from decimal import Decimal, localcontext
 from fractions import Fraction
 
 from .calendar import HolidayCalendar
+from .conventions import Frequency
 from .daycount import year_fraction
 from .errors import ValidationError
 from .instruments import HUNDRED, BondSpec
@@ -35,7 +36,9 @@ class CashFlow:
 
 
 def period_fraction(spec: BondSpec, start: date, end: date, ref_end: date) -> Fraction:
-    return year_fraction(start, end, spec.day_count, ref_end=ref_end, freq=spec.frequency,
+    # zero-coupon bonds have no coupon period: ICMA then measures in annual notional periods
+    freq = Frequency.ANNUAL if spec.frequency is Frequency.ZERO else spec.frequency
+    return year_fraction(start, end, spec.day_count, ref_end=ref_end, freq=freq,
                          maturity=spec.maturity_date, eom=spec.eom,
                          anchor=spec.maturity_date)
 
