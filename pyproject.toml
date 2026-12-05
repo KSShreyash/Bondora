@@ -1,0 +1,23 @@
+[project]
+name = "bondora"
+version = "1.0.0"
+description = "Deterministic, high-precision, high-throughput bond pricing engine"
+requires-python = ">=3.11,<3.12"
+authors = [{ name = "Kumar Shreyash" }]
+dependencies = [
+  "numpy==2.1.3",
+  "fastapi==0.115.6",
+  "uvicorn==0.32.1",
+  "pydantic==2.10.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4", "hypothesis==6.122.3", "httpx==0.28.1"]
+
+[project.scripts]
+bondora = "bondora.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
