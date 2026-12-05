@@ -229,7 +229,7 @@ async function run() {
   const my = ++seq;
   const v = $("val").value.trim();
   const body = {term_sheet: termSheet(), settle_date: $("settle").value, face_amount: $("face").value || null};
-  if (mode === "yield") body["yield"] = (parseFloat(v) / 100).toString(); else body.clean_price = v;
+  if (mode === "yield") body["yield"] = (parseFloat(v) / 100).toFixed(10); else body.clean_price = v;
   try {
     const res = await post("/v1/price", body);
     const curve = await post("/v1/price-yield-curve", {term_sheet: body.term_sheet, settle_date: body.settle_date,

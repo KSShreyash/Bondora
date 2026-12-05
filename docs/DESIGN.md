@@ -110,13 +110,19 @@ Z-spread, risk), cross-check reference vs batch engines, write `out/results.csv`
   accrues to the *unadjusted* coupon date, cash moves on the adjusted date, and on a
   maturity-date holiday the redemption is paid on the previous business day with interest to that day.
 - **Record date / ex-coupon:** if settlement falls within `ex_coupon_days` before the next coupon
-  (Indian market record date, typically 15 days), that coupon belongs to the seller. Accrued is then
-  negative (−coupon × fraction remaining) and the coupon is excluded from the buyer's flows.
-- **Yield solve:** Newton on the analytic derivative, guarded by a bracket. It falls back to Brent when a step
-  leaves the bracket, and raises `ConvergenceError` if no root is bracketed. Tolerance is 1e-14 on yield.
+  (Indian market record date, typically 15 days), that payment (coupon and any partial redemption)
+  belongs to the record-date holder. Accrued is then negative (−coupon × fraction remaining) and the
+  payment is excluded from the buyer's flows. The same applies when a business-day roll pays a flow
+  on or before a non-business settlement date. The final redemption's window is not tradable.
+- **30/360 regular periods** pay exactly rate/f with E = 360/f (Excel `PRICE`); the day count is used
+  for stubs and accrued interest. If 30/360 leaves zero days to a month-end maturity, the discount
+  time falls back to actual days.
+- **Yield solve:** Newton on the analytic derivative, guarded by a bracket. It falls back to bisection when a
+  step leaves the bracket, and raises `ConvergenceError` if no root is bracketed. Tolerance is 1e-28 on yield
+  (exact engine). The batch solver uses 1e-14 and returns NaN for any row it cannot verify.
 - **Curve:** bootstrap annual/semi-annual par yields into discount factors (sequential solve),
-  log-linear DF interpolation (piecewise-constant forwards), and checks that DFs are positive and decreasing for
-  non-negative forwards.
+  log-linear DF interpolation (piecewise-constant forwards). DFs are validated as positive; tests verify they
+  decrease when rates are positive.
 - **Elasticity:** `E_y = (dP/P)/(dy/y) = −D_mod·y`. Execution price for size Q:
   `P_exec = P_mid ∓ σ_P · k · sqrt(Q/ADV)` (Almgren / square-root law), monotone in Q.
 

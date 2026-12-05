@@ -8,8 +8,8 @@ Bondora has two engines that check each other:
 
 * **an exact engine** (Python `Decimal`, 34 significant digits, ROUND_HALF_EVEN) for anything
   that settles money. It matches Excel `PRICE()`/`YIELD()` and hand-derived closed forms.
-* **a vectorised engine** (NumPy float64) for bulk repricing and scenarios: about 2.5M
-  bond-prices/s. It agrees with the exact engine to about 1e-14 and is bit-for-bit
+* **a vectorised engine** (NumPy float64) for bulk repricing and scenarios: about 2M
+  bond-prices/s on a laptop. It agrees with the exact engine to about 1e-14 and is bit-for-bit
   deterministic under any input order or chunking.
 
 ## Run it (one command)
@@ -22,7 +22,7 @@ docker build -t bondora . && docker run --rm bondora
 
 This builds a digest-pinned image and runs, end to end, in about 1 minute:
 
-1. the full test suite: 185 unit, known-value, edge-case and property-based invariant tests
+1. the full test suite: 213 unit, known-value, adversarial and property-based invariant tests
 2. `bondora run`, which prices the 500-instrument sample book in `data/` (quotes, curve,
    holidays) and writes `out/results.csv` and `out/report.json` (3,390 invariant checks
    re-verified on the output)
@@ -54,6 +54,24 @@ Without Docker (Python 3.11):
 | Market data | Quote hygiene (crossed, stale, future, wide, one-sided, superseded quotes rejected with reasons); par-curve bootstrap; log-linear discount curve; Z-spread |
 | Elasticity | Price-yield elasticity, plus a size-dependent execution price from the square-root impact law with its price elasticity of demand |
 
+## Conventions and inputs
+
+* **Prices are per 100 of original face**, including amortising bonds. After a 30% partial
+  redemption, a par bond is worth 70. Settlement amounts use the original face traded.
+* **Regular 30/360 coupons pay exactly coupon ÷ frequency** (Excel `PRICE`, G-Sec practice).
+  ACT/ACT ICMA is exact by construction. ACT/ISDA and the ACT/365 family pay actual-day interest, as
+  SEBI requires for corporate bonds.
+* **Record date:** a trade settling in the window gets neither the coupon nor any redemption paid on
+  that date, so accrued interest goes negative. A payment rolled to on or before a non-business
+  settlement date also belongs to the seller. The final redemption's window is not tradable and is
+  rejected.
+* **`sector`** (optional, e.g. `GSEC`, `PSU`, `NBFC`) groups issuers. Unquoted bonds are marked off
+  the curve plus the median Z-spread of quoted bonds in the same sector, then the same market
+  convention, then the whole book.
+* **Never a silent wrong number:** every input either produces a correct result or a typed
+  `BondoraError`. In a book it becomes an `ERROR` row; from the batch solver it comes back as NaN.
+  Quotes above 1,000 per 100 are rejected as `out-of-range`.
+
 ## Architecture and execution flow
 
 ```
@@ -66,7 +84,7 @@ Without Docker (Python 3.11):
                      v
         engine.PricingEngine.price_portfolio         (parallel over processes)
           pass 1  QUOTED: clean = mid -> yield, risk, YTW, Z-spread    [pricing.BondPricer]
-          peers   median quoted Z-spread per (yield convention, frequency)
+          peers   median quoted Z-spread per sector, then convention, then book
           pass 2  MODEL: curve + peer spread -> clean -> yield, risk
           check   batch.batch_yield re-solves every yield in float64   [batch.CashflowMatrix]
                      v
@@ -88,11 +106,12 @@ Without Docker (Python 3.11):
 * `dirty == clean + accrued` exactly (prices are fixed-point at 1e-25)
 * Price strictly decreasing and convex in yield; yield→price→yield round trip < 1e-15
 * Principal repaid sums to exactly 100% of face; no negative cash flows
+* A par bond on a coupon date prices at its outstanding notional (exactly 100 for bullets)
 * ACT/ACT ICMA regular periods are exactly 1/f; actual day counts are additive
-* Par bond on a coupon date prices at exactly 100 (ICMA)
 * Batch engine within 1e-10 of the exact engine; bit-identical under permutation and chunking
 * Output independent of the caller's decimal context, worker count and input order (digest test)
-* Invalid input raises a typed error: one bad instrument becomes an ERROR row, never a crash
+* Invalid or hostile input raises a typed error: one bad instrument becomes an ERROR row, never a crash
+  (`tests/test_adversarial.py`: prices of 1e30, infinite and NaN targets, oversized faces, weekend settlement)
 
 See [`SUBMISSION.md`](SUBMISSION.md) for the technical write-up and [`docs/DESIGN.md`](docs/DESIGN.md)
 for the design document.
