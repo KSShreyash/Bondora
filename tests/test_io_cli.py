@@ -67,3 +67,12 @@ def test_cli_run_is_reproducible(tmp_path):
     cli.main(["run", "--data", str(data), "--out", str(tmp_path / "a"), "--workers", "1"])
     cli.main(["run", "--data", str(data), "--out", str(tmp_path / "b"), "--workers", "2"])
     assert (tmp_path / "a" / "results.csv").read_bytes() == (tmp_path / "b" / "results.csv").read_bytes()
+
+
+def test_cli_bench_reports_parity(tmp_path):
+    assert cli.main(["bench", "--n", "150", "--samples", "40", "--out", str(tmp_path)]) == 0
+    r = json.loads((tmp_path / "benchmark.json").read_text())
+    assert r["universe"]["bonds"] == 150 and r["reference_engine"]["samples"] == 40
+    assert r["parity"]["max_rel_price_diff"] < 1e-10
+    assert r["parity"]["max_abs_yield_diff"] < 1e-10
+    assert r["batch_engine"]["price_throughput_bonds_per_s"] > 0

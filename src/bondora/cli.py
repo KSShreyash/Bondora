@@ -152,7 +152,7 @@ def cmd_run(args) -> int:
 
 def cmd_bench(args) -> int:
     from .bench import print_benchmark, run_benchmark
-    result = run_benchmark(quick=args.quick, seed=args.seed)
+    result = run_benchmark(quick=args.quick, seed=args.seed, n_book=args.n, n_lat=args.samples)
     print_benchmark(result)
     if args.out:
         Path(args.out).mkdir(parents=True, exist_ok=True)
@@ -184,6 +184,8 @@ def build_parser() -> argparse.ArgumentParser:
     b = sub.add_parser("bench", help="latency / throughput benchmark")
     b.add_argument("--quick", action="store_true")
     b.add_argument("--seed", type=int, default=7)
+    b.add_argument("--n", type=int, default=None, help="bonds in the batch universe")
+    b.add_argument("--samples", type=int, default=None, help="bonds timed individually")
     b.add_argument("--out", default=None)
     b.set_defaults(fn=cmd_bench)
     s = sub.add_parser("serve", help="REST API and web UI")
