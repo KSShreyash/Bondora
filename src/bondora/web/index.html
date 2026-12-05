@@ -1,1 +1,334 @@
-<title>Bondora</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bondora bond pricing workbench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #EEF1F4; --panel: #F8FAFB; --ink: #1B2333; --muted: #5B6676; --rule: #C9D0D8;
+  --curve: #0E6B54; --mark: #B7791F; --bad: #B42318; --focus: #2457C5;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #121821; --panel: #18202B; --ink: #E4E9EF; --muted: #93A0B1; --rule: #2C3744;
+          --curve: #3FB892; --mark: #E3A93A; --bad: #F97066; --focus: #7AA2FF; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 15px/1.5 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 64px; }
+header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+header h1 { font-size: 26px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--muted); }
+.grid { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+form { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; }
+fieldset { border: 0; margin: 0 0 14px; padding: 0; }
+legend { font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+label { display: block; font-size: 13px; color: var(--muted); margin: 8px 0 3px; }
+input, select { width: 100%; font: inherit; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 6px; padding: 7px 9px; }
+input:focus-visible, select:focus-visible, button:focus-visible, svg:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 2px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; border: 0; padding: 7px; background: transparent; color: var(--muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.hint { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+.error { color: var(--bad); font-size: 13.5px; min-height: 1.4em; margin: 10px 0 0; }
+
+.stage { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 20px 20px 8px; }
+.readout { display: flex; gap: 36px; flex-wrap: wrap; align-items: flex-end; }
+.big { font-size: 54px; font-weight: 300; line-height: 1; letter-spacing: -0.02em; }
+.big small { font-size: 15px; color: var(--muted); font-weight: 400; display: block; letter-spacing: 0; margin-top: 6px; }
+.ytm { color: var(--curve); }
+svg.chart { width: 100%; height: 300px; display: block; margin-top: 10px; touch-action: none; cursor: ew-resize; }
+.axis { stroke: var(--rule); }
+.tick { fill: var(--muted); font-size: 11px; }
+.curve { fill: none; stroke: var(--curve); stroke-width: 2.5; }
+.tangent { stroke: var(--mark); stroke-dasharray: 5 5; stroke-width: 1.5; }
+.dot { fill: var(--mark); stroke: var(--panel); stroke-width: 3; }
+.chart-note { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+
+dl.figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0; margin: 22px 0 0;
+  border-top: 1px solid var(--rule); }
+dl.figs div { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule); }
+dl.figs dt { font-size: 13px; color: var(--muted); }
+dl.figs dd { margin: 2px 0 0; font-size: 19px; }
+
+section { margin-top: 28px; }
+section h2 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+section > p { color: var(--muted); margin: 0 0 12px; max-width: 70ch; }
+.tablewrap { overflow-x: auto; max-height: 360px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: right; padding: 6px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { position: sticky; top: 0; background: var(--panel); font-weight: 500; color: var(--muted); }
+tr.past td { color: var(--muted); opacity: .55; }
+.impact { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; }
+@media (max-width: 640px) { .impact { grid-template-columns: 1fr; } .big { font-size: 42px; } }
+input[type=range] { padding: 0; accent-color: var(--curve); }
+footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) { .dot { transition: cx .12s, cy .12s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Bondora</h1>
+    <p>Price a bond from its term sheet. Every figure is computed exactly in 34-digit decimal arithmetic.</p>
+  </header>
+
+  <div class="grid">
+    <form id="f" autocomplete="off" novalidate>
+      <fieldset>
+        <legend>Start from</legend>
+        <select id="preset" aria-label="Preset term sheet">
+          <option value="gsec">Government security, semi-annual 30/360</option>
+          <option value="corp">SEBI corporate bond, annual XIRR with record date</option>
+          <option value="amort">Amortising NBFC bond</option>
+          <option value="call">Callable bond</option>
+          <option value="zero">Zero-coupon bond</option>
+          <option value="excel">Excel PRICE() reference example</option>
+        </select>
+      </fieldset>
+      <fieldset>
+        <legend>Term sheet</legend>
+        <div class="row">
+          <div><label for="issue">Issue date</label><input id="issue" type="date"></div>
+          <div><label for="maturity">Maturity date</label><input id="maturity" type="date"></div>
+        </div>
+        <div class="row">
+          <div><label for="coupon">Coupon (% a year)</label><input id="coupon" inputmode="decimal"></div>
+          <div><label for="freq">Coupons a year</label>
+            <select id="freq"><option value="0">None (zero)</option><option value="1">1</option>
+              <option value="2">2</option><option value="4">4</option><option value="12">12</option></select></div>
+        </div>
+        <label for="dc">Day count</label>
+        <select id="dc">
+          <option>ACT/ACT ICMA</option><option>ACT/ACT ISDA</option><option>ACT/365F</option>
+          <option>ACT/360</option><option>ACT/364</option><option>ACT/365L</option>
+          <option>30/360 US</option><option>30E/360</option><option>30E/360 ISDA</option>
+        </select>
+        <div class="row">
+          <div><label for="conv">Yield convention</label>
+            <select id="conv"><option value="STREET">Street (periodic)</option><option value="SEBI_XIRR">SEBI XIRR</option></select></div>
+          <div><label for="exdays">Record date (days)</label><input id="exdays" inputmode="numeric"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Trade</legend>
+        <label for="settle">Settlement date</label><input id="settle" type="date">
+        <label>Solve from</label>
+        <div class="seg" role="group" aria-label="Solve from">
+          <button type="button" id="m-yield" aria-pressed="true">Yield</button>
+          <button type="button" id="m-price" aria-pressed="false">Clean price</button>
+        </div>
+        <label for="val" id="val-label">Yield (%)</label>
+        <input id="val" inputmode="decimal">
+        <label for="face">Face amount (₹)</label><input id="face" inputmode="numeric" value="10000000">
+        <p class="hint">Drag along the curve to change the yield.</p>
+      </fieldset>
+      <p class="error" id="err" role="alert"></p>
+    </form>
+
+    <main>
+      <div class="stage">
+        <div class="readout">
+          <div class="big" id="clean">–<small>Clean price per 100</small></div>
+          <div class="big ytm" id="ytm">–<small>Yield to maturity</small></div>
+          <div class="big" id="settleAmt" style="font-size:28px">–<small>Settlement amount</small></div>
+        </div>
+        <svg class="chart" id="chart" viewBox="0 0 800 300" preserveAspectRatio="none" tabindex="0"
+             role="img" aria-label="Price against yield. Use left and right arrow keys to move the yield."></svg>
+        <p class="chart-note">Dirty price against yield, ±300 bp around the current point. The dashed line is the duration tangent; the gap between it and the curve is convexity.</p>
+      </div>
+
+      <dl class="figs" id="figs"></dl>
+
+      <section>
+        <h2>Cash flows</h2>
+        <p>Per 100 of original face. Greyed rows belong to the seller at this settlement date.</p>
+        <div class="tablewrap"><table id="cf"><thead><tr>
+          <th>Pays on</th><th>Accrual from</th><th>to</th><th>Rate</th><th>Notional</th><th>Coupon</th><th>Principal</th>
+        </tr></thead><tbody></tbody></table></div>
+      </section>
+
+      <section>
+        <h2>Order size and price</h2>
+        <p>Large orders in thinly traded bonds move the price. This uses the square-root impact law: impact = σ·√(size ÷ daily volume).</p>
+        <div class="impact">
+          <div>
+            <label for="qty">Order size: <span id="qtyv"></span></label>
+            <input id="qty" type="range" min="0" max="100" value="20">
+            <div class="row">
+              <div><label for="adv">Daily volume (₹ cr)</label><input id="adv" value="50" inputmode="decimal"></div>
+              <div><label for="vol">Daily price σ (points)</label><input id="vol" value="0.40" inputmode="decimal"></div>
+            </div>
+          </div>
+          <dl class="figs" id="impactFigs" style="margin:0"></dl>
+        </div>
+      </section>
+      <footer>The REST API is documented at <a href="/docs">/docs</a>.</footer>
+    </main>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const PRESETS = {
+  gsec:  {issue:"2023-06-12", maturity:"2033-06-12", coupon:"7.18", freq:"2", dc:"30/360 US", conv:"STREET", exdays:"0", settle:"2026-12-07", val:"6.92"},
+  corp:  {issue:"2024-03-15", maturity:"2031-03-15", coupon:"8.85", freq:"1", dc:"ACT/ACT ISDA", conv:"SEBI_XIRR", exdays:"15", settle:"2026-12-07", val:"8.40"},
+  amort: {issue:"2024-09-30", maturity:"2029-09-30", coupon:"9.75", freq:"1", dc:"ACT/ACT ISDA", conv:"SEBI_XIRR", exdays:"15", settle:"2026-12-07", val:"9.60",
+          amortization:[["2027-09-30","30"],["2028-09-30","30"]]},
+  call:  {issue:"2022-01-20", maturity:"2032-01-20", coupon:"9.40", freq:"1", dc:"ACT/ACT ISDA", conv:"SEBI_XIRR", exdays:"15", settle:"2026-12-07", val:"8.10",
+          call_schedule:[["2028-01-20","100"]]},
+  zero:  {issue:"2025-04-01", maturity:"2030-04-01", coupon:"0", freq:"0", dc:"ACT/365F", conv:"STREET", exdays:"0", settle:"2026-12-07", val:"7.05"},
+  excel: {issue:"2007-11-15", maturity:"2017-11-15", coupon:"5.75", freq:"2", dc:"30/360 US", conv:"STREET", exdays:"0", settle:"2008-02-15", val:"6.5"},
+};
+let mode = "yield", extra = {}, timer = null, last = null, seq = 0;
+
+function loadPreset(name) {
+  const p = PRESETS[name];
+  for (const k of ["issue","maturity","coupon","freq","dc","conv","exdays","settle","val"]) $(k).value = p[k];
+  extra = {amortization: p.amortization || [], call_schedule: p.call_schedule || []};
+  setMode("yield");
+}
+function setMode(m) {
+  if (m !== mode && last) $("val").value = m === "yield" ? pct(last.ytm, 4) : (+last.clean).toFixed(4);
+  mode = m;
+  $("m-yield").setAttribute("aria-pressed", m === "yield");
+  $("m-price").setAttribute("aria-pressed", m === "price");
+  $("val-label").textContent = m === "yield" ? "Yield (%)" : "Clean price per 100";
+  schedule();
+}
+function termSheet() {
+  return {bond_id: "UI", issue_date: $("issue").value, maturity_date: $("maturity").value,
+    coupon_rate: (parseFloat($("coupon").value || "0") / 100).toFixed(8), frequency: +$("freq").value,
+    day_count: $("dc").value, yield_convention: $("conv").value, ex_coupon_days: +($("exdays").value || 0),
+    sebi_holiday_rule: $("conv").value === "SEBI_XIRR", ...extra};
+}
+const pct = (x, d = 4) => (parseFloat(x) * 100).toFixed(d);
+const fmt = (x, d) => (x === null || x === undefined) ? "–" : (+x).toLocaleString("en-IN", {minimumFractionDigits: d, maximumFractionDigits: d});
+const inr = x => "₹" + (+x).toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : (j.detail?.[0]?.msg || "Request failed"));
+  return j;
+}
+function schedule() { clearTimeout(timer); timer = setTimeout(run, 140); }
+
+async function run() {
+  const my = ++seq;
+  const v = $("val").value.trim();
+  const body = {term_sheet: termSheet(), settle_date: $("settle").value, face_amount: $("face").value || null};
+  if (mode === "yield") body["yield"] = (parseFloat(v) / 100).toString(); else body.clean_price = v;
+  try {
+    const res = await post("/v1/price", body);
+    const curve = await post("/v1/price-yield-curve", {term_sheet: body.term_sheet, settle_date: body.settle_date,
+                                                       center_yield: res.ytm, width_bps: 300, points: 121});
+    if (my !== seq) return;
+    $("err").textContent = "";
+    last = res; render(res, curve.points); impact();
+  } catch (e) {
+    if (my === seq) $("err").textContent = e.message;
+  }
+}
+
+function render(r, pts) {
+  $("clean").firstChild.textContent = fmt(r.clean, 4);
+  $("ytm").firstChild.textContent = pct(r.ytm, 4) + "%";
+  $("settleAmt").firstChild.textContent = r.settlement_amount ? inr(r.settlement_amount) : "–";
+  const k = r.risk;
+  const figs = [
+    ["Dirty price", fmt(r.dirty, 6)], ["Accrued interest", fmt(r.accrued, 6)],
+    ["Yield to worst", pct(r.ytw, 4) + "%" + (r.ytw_date !== $("maturity").value ? " (call " + r.ytw_date + ")" : "")],
+    ["Macaulay duration", fmt(k.macaulay_duration, 4) + " y"], ["Modified duration", fmt(k.modified_duration, 4)],
+    ["Convexity", fmt(k.convexity, 3)], ["DV01 per 100", fmt(k.dv01, 6)],
+    ["DV01 on face", r.settlement_amount ? inr(k.dv01 * $("face").value / 100) : "–"],
+    ["Yield elasticity", fmt(k.yield_elasticity, 4)],
+  ];
+  $("figs").innerHTML = figs.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  const settle = $("settle").value;
+  $("cf").tBodies[0].innerHTML = r.cashflows.map(f => `<tr class="${f.accrual_end <= settle ? "past" : ""}">
+    <td>${f.pay_date}</td><td>${f.accrual_start}</td><td>${f.accrual_end}</td><td>${pct(f.rate, 3)}%</td>
+    <td>${fmt(f.notional, 2)}</td><td>${fmt(f.coupon, 6)}</td><td>${fmt(f.principal, 2)}</td></tr>`).join("");
+  drawCurve(pts, r);
+}
+
+let geom = null;
+function drawCurve(pts, r) {
+  const W = 800, H = 300, L = 54, R = 14, T = 14, B = 30;
+  const ys = pts.map(p => p.yield), ps = pts.map(p => p.dirty);
+  const x0 = Math.min(...ys), x1 = Math.max(...ys), p0 = Math.min(...ps), p1 = Math.max(...ps);
+  const pad = (p1 - p0) * 0.08 || 1;
+  const sx = y => L + (y - x0) / (x1 - x0) * (W - L - R);
+  const sy = p => T + (1 - (p - (p0 - pad)) / ((p1 + pad) - (p0 - pad))) * (H - T - B);
+  geom = {x0, x1, L, R, W};
+  const y = +r.ytm, d = +r.dirty, slope = -(+r.risk.modified_duration) * d;
+  const tx = [x0, x1].map(v => [sx(v), sy(d + slope * (v - y))]);
+  const path = pts.map((p, i) => (i ? "L" : "M") + sx(p.yield).toFixed(1) + "," + sy(p.dirty).toFixed(1)).join("");
+  let ticks = "";
+  for (let i = 0; i <= 6; i++) {
+    const yv = x0 + (x1 - x0) * i / 6;
+    ticks += `<text class="tick" x="${sx(yv)}" y="${H - 8}" text-anchor="middle">${(yv * 100).toFixed(2)}%</text>`;
+    const pv = (p0 - pad) + ((p1 + pad) - (p0 - pad)) * i / 6;
+    ticks += `<text class="tick" x="${L - 8}" y="${sy(pv) + 4}" text-anchor="end">${pv.toFixed(1)}</text>`;
+  }
+  $("chart").innerHTML = `<line class="axis" x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}"/>
+    <line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${H - B}"/>${ticks}
+    <clipPath id="clip"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/></clipPath>
+    <line class="tangent" clip-path="url(#clip)" x1="${tx[0][0]}" y1="${tx[0][1]}" x2="${tx[1][0]}" y2="${tx[1][1]}"/>
+    <path class="curve" d="${path}"/><circle class="dot" cx="${sx(y)}" cy="${sy(d)}" r="7"/>`;
+}
+function yieldFromPointer(ev) {
+  const box = $("chart").getBoundingClientRect();
+  const x = (ev.clientX - box.left) / box.width * geom.W;
+  const t = Math.min(1, Math.max(0, (x - geom.L) / (geom.W - geom.L - geom.R)));
+  return geom.x0 + t * (geom.x1 - geom.x0);
+}
+let dragging = false;
+$("chart").addEventListener("pointerdown", e => { if (!geom) return; dragging = true; $("chart").setPointerCapture(e.pointerId); moveTo(yieldFromPointer(e)); });
+$("chart").addEventListener("pointermove", e => { if (dragging) moveTo(yieldFromPointer(e)); });
+$("chart").addEventListener("pointerup", () => dragging = false);
+$("chart").addEventListener("keydown", e => {
+  if (!last || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  e.preventDefault(); moveTo(+last.ytm + (e.key === "ArrowRight" ? 0.0005 : -0.0005));
+});
+function moveTo(y) {
+  if (mode !== "yield") setMode("yield");
+  $("val").value = (y * 100).toFixed(4); schedule();
+}
+
+async function impact() {
+  if (!last) return;
+  const advCr = parseFloat($("adv").value || "0"), adv = advCr * 1e7;
+  const qty = adv * Math.pow(+$("qty").value / 100, 2) * 2;   // slider spans 0 to 2x daily volume
+  $("qtyv").textContent = "₹" + (qty / 1e7).toFixed(2) + " cr";
+  try {
+    const [b, s] = await Promise.all(["BUY", "SELL"].map(side => post("/v1/execution",
+      {mid: last.clean, side, quantity: qty.toFixed(0), adv: adv.toFixed(0), daily_vol: $("vol").value})));
+    $("impactFigs").innerHTML = [["You pay to buy", fmt(b.execution_price, 4)], ["You get to sell", fmt(s.execution_price, 4)],
+      ["Impact per side", fmt(b.impact, 4) + " pts"],
+      ["Price elasticity of demand", isFinite(+b.demand_elasticity) ? fmt(b.demand_elasticity, 1) : "∞"]]
+      .map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join("");
+    $("err").textContent = "";
+  } catch (e) { $("err").textContent = e.message; }
+}
+
+$("preset").addEventListener("change", e => loadPreset(e.target.value));
+$("m-yield").addEventListener("click", () => setMode("yield"));
+$("m-price").addEventListener("click", () => setMode("price"));
+for (const id of ["issue","maturity","coupon","freq","dc","conv","exdays","settle","val","face"]) $(id).addEventListener("input", schedule);
+for (const id of ["qty","adv","vol"]) $(id).addEventListener("input", impact);
+loadPreset("gsec");
+</script>
+</body>
+</html>
