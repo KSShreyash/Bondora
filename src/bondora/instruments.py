@@ -57,6 +57,7 @@ class BondSpec:
     yield_convention: YieldConvention = YieldConvention.STREET
     sebi_holiday_rule: bool = False
     currency: str = "INR"
+    sector: str = ""   # issuer peer group (e.g. GSEC, PSU, NBFC); drives model spreads
 
     def __post_init__(self) -> None:
         set_ = lambda k, v: object.__setattr__(self, k, v)  # noqa: E731 - frozen dataclass

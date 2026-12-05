@@ -7,7 +7,7 @@ HTTP 422 with the reason; they are never swallowed.
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Literal
@@ -36,6 +36,16 @@ _WEB = Path(__file__).parent / "web" / "index.html"
 @app.exception_handler(BondoraError)
 async def _domain_error(_: Request, exc: BondoraError):
     return JSONResponse(status_code=422, content={"error": type(exc).__name__, "detail": str(exc)})
+
+
+@app.exception_handler(ArithmeticError)
+async def _numeric_error(_: Request, exc: ArithmeticError):
+    # Last line of defence: numeric overflow from hostile input is a client error, not a 500.
+    return JSONResponse(status_code=422, content={"error": "NumericError", "detail": f"numeric overflow: {exc!r}"})
+
+
+def _naive_utc(ts: datetime) -> datetime:
+    return ts if ts.tzinfo is None else ts.astimezone(timezone.utc).replace(tzinfo=None)
 
 
 class PriceRequest(BaseModel):
@@ -128,6 +138,7 @@ def price(req: PriceRequest):
         y = req.yield_
         clean_in = None
     px = pricer.price(settle, y)
+    buyer = set(pricer.future_cashflows(settle))
     clean = px.clean if clean_in is None else clean_in
     risk = pricer.risk(settle, y)
     ytw, ytw_date = (pricer.yield_to_worst(settle, clean) if pricer.spec.call_schedule
@@ -139,8 +150,8 @@ def price(req: PriceRequest):
         "risk": {"macaulay_duration": str(risk.macaulay_duration), "modified_duration": str(risk.modified_duration),
                  "convexity": str(risk.convexity), "dv01": str(risk.dv01),
                  "yield_elasticity": str(risk.yield_elasticity)},
-        "settlement_amount": _s(pricer.settlement_amount(settle, y, req.face_amount) if req.face_amount else None),
-        "cashflows": [{**_flow(f), "to_buyer": f.accrual_end > settle} for f in pricer.flows],
+        "settlement_amount": _s(None if req.face_amount is None else pricer.settlement_amount(settle, y, req.face_amount)),
+        "cashflows": [{**_flow(f), "to_buyer": (f.pay_date, f.amount) in buyer} for f in pricer.flows],
     }
 
 
@@ -154,7 +165,7 @@ def price_yield_curve(req: CurveRequest):
     m = CashflowMatrix.from_timelines([tl] * len(ys))
     prices = batch_price(m, ys)
     return {"points": [{"yield": float(y), "dirty": float(p), "clean": float(p) - float(tl.accrued)}
-                       for y, p in zip(ys, prices)]}
+                       for y, p in zip(ys, prices) if np.isfinite(p) and p < 1e12]}
 
 
 @app.post("/v1/execution")
@@ -176,9 +187,10 @@ def portfolio(req: PortfolioRequest):
         except BondoraError as exc:
             errors.append({"bond_id": raw.get("bond_id", ""), "error": str(exc)})
     curve = bootstrap_par_curve(req.settle_date, req.par_curve.tenors, req.par_curve.par_yields, req.par_curve.freq)
-    quotes = [Quote(q.bond_id, q.bid, q.ask, q.timestamp, q.source) for q in req.quotes]
+    quotes = [Quote(q.bond_id, q.bid, q.ask, _naive_utc(q.timestamp), q.source) for q in req.quotes]
     try:
-        res = PricingEngine(WEEKENDS_ONLY).price_portfolio(specs, req.settle_date, curve, quotes, asof=req.asof)
+        res = PricingEngine(WEEKENDS_ONLY).price_portfolio(specs, req.settle_date, curve, quotes,
+                                                           asof=_naive_utc(req.asof))
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return {"results": [r.to_row() for r in res.results], "digest": res.digest,

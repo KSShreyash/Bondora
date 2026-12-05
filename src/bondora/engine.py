@@ -114,7 +114,7 @@ def _price_quoted(args) -> BondResult:
         pricer = BondPricer(spec, cal)
         z = z_spread(pricer, settle, curve, float(mid))
         return _analytics(pricer, settle, mid, STATUS_QUOTED, z)
-    except BondoraError as exc:
+    except Exception as exc:  # noqa: BLE001 - one instrument must never take down the book
         return BondResult(spec.bond_id, STATUS_ERROR, f"{type(exc).__name__}: {exc}")
 
 
@@ -126,12 +126,17 @@ def _price_model(args) -> BondResult:
         dirty = price_from_curve(pricer, settle, curve, z)
         clean = quantize(Decimal(repr(dirty)) - pricer.accrued(settle), 10)
         return _analytics(pricer, settle, clean, STATUS_MODEL, z)
-    except BondoraError as exc:
+    except Exception as exc:  # noqa: BLE001 - one instrument must never take down the book
         return BondResult(spec.bond_id, STATUS_ERROR, f"{type(exc).__name__}: {exc}")
 
 
-def _peer_key(spec: BondSpec) -> tuple[str, int]:
-    return (spec.yield_convention.value, int(spec.frequency))
+def _peer_keys(spec: BondSpec) -> list[tuple]:
+    """Peer groups from most to least specific: issuer sector, then market convention."""
+    keys: list[tuple] = []
+    if spec.sector:
+        keys.append(("sector", spec.sector))
+    keys.append(("convention", spec.yield_convention.value, int(spec.frequency)))
+    return keys
 
 
 def digest_rows(rows: Iterable[dict[str, str]]) -> str:
@@ -170,18 +175,23 @@ class PricingEngine:
         results = {r.bond_id: r for r in self._map(
             _price_quoted, [(by_id[i], self.calendar, settle, curve, mids[i].mid) for i in quoted_ids], workers)}
 
-        peers: dict[tuple[str, int], list[float]] = {}
+        peers: dict[tuple, list[float]] = {}
+        all_z: list[float] = []
         for i in quoted_ids:
             r = results[i]
             if r.status == STATUS_QUOTED and r.z_spread_bps is not None:
-                peers.setdefault(_peer_key(by_id[i]), []).append(r.z_spread_bps / 1e4)
+                all_z.append(r.z_spread_bps / 1e4)
+                for key in _peer_keys(by_id[i]):
+                    peers.setdefault(key, []).append(r.z_spread_bps / 1e4)
         peer_z = {k: statistics.median(sorted(v)) for k, v in peers.items()}
-        all_z = sorted(z for v in peers.values() for z in v)
-        fallback = statistics.median(all_z) if all_z else 0.0
+        fallback = statistics.median(sorted(all_z)) if all_z else 0.0
+
+        def spread_for(spec: BondSpec) -> float:
+            return next((peer_z[k] for k in _peer_keys(spec) if k in peer_z), fallback)
 
         model_ids = sorted(i for i in by_id if i not in results)
         results.update({r.bond_id: r for r in self._map(
-            _price_model, [(by_id[i], self.calendar, settle, curve, peer_z.get(_peer_key(by_id[i]), fallback))
+            _price_model, [(by_id[i], self.calendar, settle, curve, spread_for(by_id[i]))
                            for i in model_ids], workers)})
         timings["reference_engine_s"] = time.perf_counter() - t0
 
@@ -201,8 +211,8 @@ class PricingEngine:
         tls = [BondPricer(by_id[r.bond_id], self.calendar).timeline(settle) for r in ok]
         m = CashflowMatrix.from_timelines(tls)
         ys = batch_yield(m, np.array([float(r.dirty) for r in ok]))
-        errs = [abs(float(r.ytm) - y) for r, y in zip(ok, ys)]
-        if any(not np.isfinite(e) for e in errs):
-            return ordered, float("inf")
-        patched = {r.bond_id: BondResult(**{**r.__dict__, "batch_ytm": float(y)}) for r, y in zip(ok, ys)}
-        return [patched.get(r.bond_id, r) for r in ordered], max(errs)
+        # A NaN row (no attainable float64 yield) only affects that row's own check.
+        errs = [abs(float(r.ytm) - y) for r, y in zip(ok, ys) if np.isfinite(y)]
+        patched = {r.bond_id: BondResult(**{**r.__dict__, "batch_ytm": float(y) if np.isfinite(y) else None})
+                   for r, y in zip(ok, ys)}
+        return [patched.get(r.bond_id, r) for r in ordered], max(errs, default=0.0)

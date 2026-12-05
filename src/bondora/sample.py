@@ -34,7 +34,8 @@ def _one(rng: random.Random, i: int, asof: date) -> BondSpec:
     maturity = add_months(issue, 12 * years, eom=False)
     if maturity <= asof + timedelta(days=30):
         maturity = add_months(asof, 12 * rng.randint(1, 10), eom=False)
-    base = dict(bond_id=f"{kind}-{i:05d}", issue_date=issue, maturity_date=maturity)
+    sector = {"NBFC_AMORT": "NBFC", "MONTHLY": "NBFC", "STEP_UP": "CORP", "CALLABLE": "CORP"}.get(kind, kind)
+    base = dict(bond_id=f"{kind}-{i:05d}", issue_date=issue, maturity_date=maturity, sector=sector)
 
     if kind in ("GSEC", "SDL"):
         lo, hi = (0.062, 0.075) if kind == "GSEC" else (0.066, 0.078)

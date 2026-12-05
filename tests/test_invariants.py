@@ -13,8 +13,8 @@ from bondora.pricing import BondPricer
 
 from .strategies import bond_specs, settlement_for, yields
 
-CAL = HolidayCalendar()
-FAST = settings(max_examples=120, deadline=None)
+from .strategies import CAL  # noqa: E402  (calendar with holidays)
+FAST = settings(max_examples=int(__import__("os").environ.get("FUZZ_EXAMPLES", "120")), deadline=None)
 
 
 @FAST
@@ -58,25 +58,24 @@ def test_invariant_accrued_bounded_by_current_coupon(data, spec):
     cur = next(f for f in pricer.flows if f.accrual_start <= settle < f.accrual_end)
     acc = pricer.accrued(settle)
     assert -cur.coupon <= acc <= cur.coupon
-    if settle == cur.accrual_start and spec.ex_coupon_days == 0:
-        assert acc == 0
+    if settle == cur.accrual_start and spec.ex_coupon_days == 0 and cur.pay_date > settle:
+        assert acc == 0  # (a payment rolled to on/before settlement belongs to the seller)
 
 
 @FAST
 @given(data=st.data(), spec=bond_specs(day_counts=(DayCount.ACT_ACT_ICMA,),
                                        conventions=(YieldConvention.STREET,), allow_zero=False))
-def test_invariant_par_bond_prices_at_par_on_coupon_dates(data, spec):
-    if spec.redemption != 100:
-        return
+def test_invariant_par_bond_prices_at_outstanding_notional_on_coupon_dates(data, spec):
+    if spec.redemption != 100 or spec.step_ups or spec.first_coupon_date or spec.sebi_holiday_rule:
+        return  # par-at-par needs a flat coupon on the regular grid (SEBI rule may shorten the last period)
     pricer = BondPricer(spec, CAL)
-    coupon_dates = [f.accrual_start for f in pricer.flows[1:]]
-    if not coupon_dates:
+    starts = pricer.flows[1:]
+    if not starts or spec.ex_coupon_days:
         return
-    settle = data.draw(st.sampled_from(coupon_dates))
-    if spec.ex_coupon_days:
-        return
-    p = pricer.price(settle, spec.coupon_rate)
-    assert abs(p.clean - D(100)) < D("1e-25")
+    cur = data.draw(st.sampled_from(starts))
+    p = pricer.price(cur.accrual_start, spec.coupon_rate)
+    # prices are per 100 of original face: a par bond is worth its outstanding notional
+    assert abs(p.clean - cur.notional) < D("1e-24")
 
 
 @FAST

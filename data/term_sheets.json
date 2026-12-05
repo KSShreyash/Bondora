@@ -17,7 +17,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CALLABLE-00001",
@@ -37,7 +38,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00002",
@@ -57,7 +59,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "GSEC-00003",
@@ -77,7 +80,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "MONTHLY-00004",
@@ -97,7 +101,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00005",
@@ -117,7 +122,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00006",
@@ -137,7 +143,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CALLABLE-00007",
@@ -157,7 +164,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00008",
@@ -177,7 +185,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "GSEC-00009",
@@ -197,7 +206,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "STEP_UP-00010",
@@ -222,7 +232,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00011",
@@ -242,7 +253,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00012",
@@ -262,7 +274,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00013",
@@ -282,7 +295,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "ZERO-00014",
@@ -302,7 +316,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "GSEC-00015",
@@ -322,7 +337,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "PSU-00016",
@@ -342,7 +358,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00017",
@@ -362,7 +379,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00018",
@@ -382,7 +400,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00019",
@@ -402,7 +421,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00020",
@@ -422,7 +442,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "STEP_UP-00021",
@@ -447,7 +468,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00022",
@@ -467,7 +489,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CALLABLE-00023",
@@ -492,7 +515,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00024",
@@ -521,7 +545,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00025",
@@ -541,7 +566,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00026",
@@ -561,7 +587,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00027",
@@ -581,7 +608,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "MONTHLY-00028",
@@ -601,7 +629,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "MONTHLY-00029",
@@ -621,7 +650,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00030",
@@ -641,7 +671,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00031",
@@ -661,7 +692,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00032",
@@ -681,7 +713,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00033",
@@ -701,7 +734,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "MONTHLY-00034",
@@ -721,7 +755,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CALLABLE-00035",
@@ -746,7 +781,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00036",
@@ -766,7 +802,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00037",
@@ -786,7 +823,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "ZERO-00038",
@@ -806,7 +844,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "CALLABLE-00039",
@@ -831,7 +870,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00040",
@@ -851,7 +891,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "PSU-00041",
@@ -871,7 +912,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CALLABLE-00042",
@@ -896,7 +938,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00043",
@@ -916,7 +959,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "SDL-00044",
@@ -936,7 +980,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "NBFC_AMORT-00045",
@@ -965,7 +1010,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "SDL-00046",
@@ -985,7 +1031,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "MONTHLY-00047",
@@ -1005,7 +1052,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "PSU-00048",
@@ -1025,7 +1073,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CORP-00049",
@@ -1045,7 +1094,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00050",
@@ -1065,7 +1115,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "NBFC_AMORT-00051",
@@ -1094,7 +1145,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "ZERO-00052",
@@ -1114,7 +1166,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "PSU-00053",
@@ -1134,7 +1187,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "STEP_UP-00054",
@@ -1154,7 +1208,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00055",
@@ -1174,7 +1229,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "SDL-00056",
@@ -1194,7 +1250,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "PSU-00057",
@@ -1214,7 +1271,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "ZERO-00058",
@@ -1234,7 +1292,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "CALLABLE-00059",
@@ -1259,7 +1318,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00060",
@@ -1279,7 +1339,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00061",
@@ -1299,7 +1360,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00062",
@@ -1328,7 +1390,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00063",
@@ -1348,7 +1411,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00064",
@@ -1368,7 +1432,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00065",
@@ -1388,7 +1453,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "MONTHLY-00066",
@@ -1408,7 +1474,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00067",
@@ -1428,7 +1495,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00068",
@@ -1457,7 +1525,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CALLABLE-00069",
@@ -1477,7 +1546,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00070",
@@ -1497,7 +1567,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "STEP_UP-00071",
@@ -1522,7 +1593,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "MONTHLY-00072",
@@ -1542,7 +1614,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "ZERO-00073",
@@ -1562,7 +1635,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "PSU-00074",
@@ -1582,7 +1656,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "PSU-00075",
@@ -1602,7 +1677,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CORP-00076",
@@ -1622,7 +1698,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00077",
@@ -1642,7 +1719,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "SDL-00078",
@@ -1662,7 +1740,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "ZERO-00079",
@@ -1682,7 +1761,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "CALLABLE-00080",
@@ -1707,7 +1787,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00081",
@@ -1727,7 +1808,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00082",
@@ -1747,7 +1829,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00083",
@@ -1767,7 +1850,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00084",
@@ -1787,7 +1871,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "ZERO-00085",
@@ -1807,7 +1892,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "NBFC_AMORT-00086",
@@ -1827,7 +1913,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "SDL-00087",
@@ -1847,7 +1934,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "SDL-00088",
@@ -1867,7 +1955,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CALLABLE-00089",
@@ -1892,7 +1981,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00090",
@@ -1912,7 +2002,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00091",
@@ -1932,7 +2023,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "MONTHLY-00092",
@@ -1952,7 +2044,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "SDL-00093",
@@ -1972,7 +2065,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CALLABLE-00094",
@@ -1992,7 +2086,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00095",
@@ -2012,7 +2107,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CALLABLE-00096",
@@ -2037,7 +2133,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00097",
@@ -2057,7 +2154,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00098",
@@ -2077,7 +2175,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "MONTHLY-00099",
@@ -2097,7 +2196,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "PSU-00100",
@@ -2117,7 +2217,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "SDL-00101",
@@ -2137,7 +2238,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "GSEC-00102",
@@ -2157,7 +2259,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00103",
@@ -2177,7 +2280,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CALLABLE-00104",
@@ -2197,7 +2301,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00105",
@@ -2217,7 +2322,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "NBFC_AMORT-00106",
@@ -2246,7 +2352,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00107",
@@ -2266,7 +2373,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00108",
@@ -2286,7 +2394,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "MONTHLY-00109",
@@ -2306,7 +2415,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00110",
@@ -2326,7 +2436,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00111",
@@ -2346,7 +2457,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00112",
@@ -2366,7 +2478,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CALLABLE-00113",
@@ -2391,7 +2504,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00114",
@@ -2420,7 +2534,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00115",
@@ -2440,7 +2555,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00116",
@@ -2460,7 +2576,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "STEP_UP-00117",
@@ -2485,7 +2602,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00118",
@@ -2505,7 +2623,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00119",
@@ -2525,7 +2644,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "STEP_UP-00120",
@@ -2550,7 +2670,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "ZERO-00121",
@@ -2570,7 +2691,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "CALLABLE-00122",
@@ -2595,7 +2717,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00123",
@@ -2615,7 +2738,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "MONTHLY-00124",
@@ -2635,7 +2759,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "PSU-00125",
@@ -2655,7 +2780,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00126",
@@ -2675,7 +2801,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "NBFC_AMORT-00127",
@@ -2704,7 +2831,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CALLABLE-00128",
@@ -2724,7 +2852,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00129",
@@ -2744,7 +2873,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00130",
@@ -2764,7 +2894,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00131",
@@ -2784,7 +2915,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00132",
@@ -2804,7 +2936,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "SDL-00133",
@@ -2824,7 +2957,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "STEP_UP-00134",
@@ -2849,7 +2983,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00135",
@@ -2869,7 +3004,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00136",
@@ -2889,7 +3025,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00137",
@@ -2909,7 +3046,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00138",
@@ -2929,7 +3067,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00139",
@@ -2949,7 +3088,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00140",
@@ -2969,7 +3109,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00141",
@@ -2989,7 +3130,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "ZERO-00142",
@@ -3009,7 +3151,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "SDL-00143",
@@ -3029,7 +3172,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "PSU-00144",
@@ -3049,7 +3193,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "ZERO-00145",
@@ -3069,7 +3214,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "CORP-00146",
@@ -3089,7 +3235,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00147",
@@ -3109,7 +3256,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00148",
@@ -3129,7 +3277,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00149",
@@ -3149,7 +3298,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00150",
@@ -3169,7 +3319,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00151",
@@ -3189,7 +3340,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00152",
@@ -3209,7 +3361,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "MONTHLY-00153",
@@ -3229,7 +3382,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00154",
@@ -3249,7 +3403,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00155",
@@ -3269,7 +3424,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "SDL-00156",
@@ -3289,7 +3445,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "GSEC-00157",
@@ -3309,7 +3466,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00158",
@@ -3329,7 +3487,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "MONTHLY-00159",
@@ -3349,7 +3508,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "SDL-00160",
@@ -3369,7 +3529,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "MONTHLY-00161",
@@ -3389,7 +3550,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "ZERO-00162",
@@ -3409,7 +3571,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "NBFC_AMORT-00163",
@@ -3438,7 +3601,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "NBFC_AMORT-00164",
@@ -3467,7 +3631,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "STEP_UP-00165",
@@ -3492,7 +3657,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00166",
@@ -3512,7 +3678,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "STEP_UP-00167",
@@ -3537,7 +3704,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00168",
@@ -3557,7 +3725,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00169",
@@ -3577,7 +3746,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00170",
@@ -3597,7 +3767,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "GSEC-00171",
@@ -3617,7 +3788,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "NBFC_AMORT-00172",
@@ -3637,7 +3809,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00173",
@@ -3657,7 +3830,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00174",
@@ -3686,7 +3860,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00175",
@@ -3706,7 +3881,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00176",
@@ -3726,7 +3902,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CALLABLE-00177",
@@ -3751,7 +3928,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00178",
@@ -3771,7 +3949,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "NBFC_AMORT-00179",
@@ -3800,7 +3979,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CALLABLE-00180",
@@ -3825,7 +4005,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00181",
@@ -3845,7 +4026,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "ZERO-00182",
@@ -3865,7 +4047,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "MONTHLY-00183",
@@ -3885,7 +4068,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "NBFC_AMORT-00184",
@@ -3914,7 +4098,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "ZERO-00185",
@@ -3934,7 +4119,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "GSEC-00186",
@@ -3954,7 +4140,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CALLABLE-00187",
@@ -3974,7 +4161,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CALLABLE-00188",
@@ -3994,7 +4182,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00189",
@@ -4014,7 +4203,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "STEP_UP-00190",
@@ -4039,7 +4229,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00191",
@@ -4059,7 +4250,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "ZERO-00192",
@@ -4079,7 +4271,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "SDL-00193",
@@ -4099,7 +4292,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "GSEC-00194",
@@ -4119,7 +4313,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "STEP_UP-00195",
@@ -4139,7 +4334,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00196",
@@ -4159,7 +4355,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "SDL-00197",
@@ -4179,7 +4376,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00198",
@@ -4199,7 +4397,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00199",
@@ -4219,7 +4418,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00200",
@@ -4239,7 +4439,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CALLABLE-00201",
@@ -4264,7 +4465,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00202",
@@ -4284,7 +4486,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "ZERO-00203",
@@ -4304,7 +4507,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "CORP-00204",
@@ -4324,7 +4528,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00205",
@@ -4353,7 +4558,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00206",
@@ -4373,7 +4579,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CALLABLE-00207",
@@ -4398,7 +4605,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00208",
@@ -4418,7 +4626,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00209",
@@ -4438,7 +4647,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00210",
@@ -4467,7 +4677,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "NBFC_AMORT-00211",
@@ -4496,7 +4707,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "MONTHLY-00212",
@@ -4516,7 +4728,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "PSU-00213",
@@ -4536,7 +4749,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "SDL-00214",
@@ -4556,7 +4770,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "GSEC-00215",
@@ -4576,7 +4791,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00216",
@@ -4596,7 +4812,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00217",
@@ -4616,7 +4833,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "NBFC_AMORT-00218",
@@ -4645,7 +4863,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00219",
@@ -4665,7 +4884,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00220",
@@ -4685,7 +4905,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "ZERO-00221",
@@ -4705,7 +4926,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "CORP-00222",
@@ -4725,7 +4947,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CALLABLE-00223",
@@ -4750,7 +4973,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00224",
@@ -4770,7 +4994,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00225",
@@ -4790,7 +5015,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "NBFC_AMORT-00226",
@@ -4819,7 +5045,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00227",
@@ -4839,7 +5066,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00228",
@@ -4859,7 +5087,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00229",
@@ -4879,7 +5108,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "STEP_UP-00230",
@@ -4904,7 +5134,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00231",
@@ -4924,7 +5155,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CALLABLE-00232",
@@ -4949,7 +5181,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00233",
@@ -4969,7 +5202,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00234",
@@ -4989,7 +5223,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00235",
@@ -5009,7 +5244,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00236",
@@ -5029,7 +5265,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "STEP_UP-00237",
@@ -5054,7 +5291,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "STEP_UP-00238",
@@ -5079,7 +5317,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "ZERO-00239",
@@ -5099,7 +5338,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "MONTHLY-00240",
@@ -5119,7 +5359,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00241",
@@ -5139,7 +5380,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00242",
@@ -5159,7 +5401,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "STEP_UP-00243",
@@ -5184,7 +5427,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00244",
@@ -5204,7 +5448,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00245",
@@ -5224,7 +5469,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CALLABLE-00246",
@@ -5249,7 +5495,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00247",
@@ -5269,7 +5516,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00248",
@@ -5289,7 +5537,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "SDL-00249",
@@ -5309,7 +5558,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "GSEC-00250",
@@ -5329,7 +5579,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "PSU-00251",
@@ -5349,7 +5600,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CORP-00252",
@@ -5369,7 +5621,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00253",
@@ -5389,7 +5642,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "PSU-00254",
@@ -5409,7 +5663,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CORP-00255",
@@ -5429,7 +5684,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00256",
@@ -5458,7 +5714,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CALLABLE-00257",
@@ -5483,7 +5740,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00258",
@@ -5503,7 +5761,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00259",
@@ -5523,7 +5782,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00260",
@@ -5543,7 +5803,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00261",
@@ -5563,7 +5824,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00262",
@@ -5583,7 +5845,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00263",
@@ -5603,7 +5866,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00264",
@@ -5623,7 +5887,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "PSU-00265",
@@ -5643,7 +5908,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CORP-00266",
@@ -5663,7 +5929,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00267",
@@ -5683,7 +5950,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "NBFC_AMORT-00268",
@@ -5712,7 +5980,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "MONTHLY-00269",
@@ -5732,7 +6001,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00270",
@@ -5752,7 +6022,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "MONTHLY-00271",
@@ -5772,7 +6043,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00272",
@@ -5792,7 +6064,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CALLABLE-00273",
@@ -5817,7 +6090,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00274",
@@ -5837,7 +6111,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00275",
@@ -5857,7 +6132,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00276",
@@ -5877,7 +6153,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00277",
@@ -5897,7 +6174,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00278",
@@ -5917,7 +6195,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00279",
@@ -5937,7 +6216,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CALLABLE-00280",
@@ -5962,7 +6242,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00281",
@@ -5982,7 +6263,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00282",
@@ -6002,7 +6284,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "PSU-00283",
@@ -6022,7 +6305,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00284",
@@ -6042,7 +6326,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00285",
@@ -6062,7 +6347,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00286",
@@ -6082,7 +6368,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CORP-00287",
@@ -6102,7 +6389,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00288",
@@ -6122,7 +6410,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00289",
@@ -6142,7 +6431,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00290",
@@ -6162,7 +6452,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00291",
@@ -6182,7 +6473,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "NBFC_AMORT-00292",
@@ -6211,7 +6503,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "STEP_UP-00293",
@@ -6236,7 +6529,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00294",
@@ -6256,7 +6550,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "ZERO-00295",
@@ -6276,7 +6571,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "GSEC-00296",
@@ -6296,7 +6592,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00297",
@@ -6316,7 +6613,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "PSU-00298",
@@ -6336,7 +6634,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "NBFC_AMORT-00299",
@@ -6365,7 +6664,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00300",
@@ -6385,7 +6685,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00301",
@@ -6405,7 +6706,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00302",
@@ -6425,7 +6727,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00303",
@@ -6445,7 +6748,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00304",
@@ -6465,7 +6769,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "STEP_UP-00305",
@@ -6490,7 +6795,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00306",
@@ -6510,7 +6816,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00307",
@@ -6530,7 +6837,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00308",
@@ -6559,7 +6867,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00309",
@@ -6579,7 +6888,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "ZERO-00310",
@@ -6599,7 +6909,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "STEP_UP-00311",
@@ -6624,7 +6935,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "ZERO-00312",
@@ -6644,7 +6956,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "CORP-00313",
@@ -6664,7 +6977,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00314",
@@ -6693,7 +7007,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00315",
@@ -6713,7 +7028,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00316",
@@ -6733,7 +7049,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CALLABLE-00317",
@@ -6753,7 +7070,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00318",
@@ -6773,7 +7091,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00319",
@@ -6793,7 +7112,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00320",
@@ -6813,7 +7133,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00321",
@@ -6833,7 +7154,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "SDL-00322",
@@ -6853,7 +7175,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "PSU-00323",
@@ -6873,7 +7196,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CORP-00324",
@@ -6893,7 +7217,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "ZERO-00325",
@@ -6913,7 +7238,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "MONTHLY-00326",
@@ -6933,7 +7259,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "STEP_UP-00327",
@@ -6958,7 +7285,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CALLABLE-00328",
@@ -6978,7 +7306,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00329",
@@ -6998,7 +7327,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00330",
@@ -7018,7 +7348,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "MONTHLY-00331",
@@ -7038,7 +7369,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "STEP_UP-00332",
@@ -7063,7 +7395,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00333",
@@ -7083,7 +7416,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "ZERO-00334",
@@ -7103,7 +7437,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "GSEC-00335",
@@ -7123,7 +7458,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00336",
@@ -7143,7 +7479,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00337",
@@ -7163,7 +7500,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00338",
@@ -7183,7 +7521,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "STEP_UP-00339",
@@ -7208,7 +7547,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00340",
@@ -7228,7 +7568,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "STEP_UP-00341",
@@ -7253,7 +7594,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00342",
@@ -7273,7 +7615,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00343",
@@ -7293,7 +7636,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00344",
@@ -7313,7 +7657,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00345",
@@ -7342,7 +7687,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CALLABLE-00346",
@@ -7362,7 +7708,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00347",
@@ -7391,7 +7738,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "PSU-00348",
@@ -7411,7 +7759,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "PSU-00349",
@@ -7431,7 +7780,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CALLABLE-00350",
@@ -7451,7 +7801,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00351",
@@ -7471,7 +7822,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CALLABLE-00352",
@@ -7496,7 +7848,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00353",
@@ -7516,7 +7869,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00354",
@@ -7536,7 +7890,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00355",
@@ -7556,7 +7911,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00356",
@@ -7576,7 +7932,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "PSU-00357",
@@ -7596,7 +7953,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00358",
@@ -7616,7 +7974,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00359",
@@ -7636,7 +7995,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00360",
@@ -7656,7 +8016,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "STEP_UP-00361",
@@ -7681,7 +8042,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00362",
@@ -7701,7 +8063,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00363",
@@ -7730,7 +8093,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "NBFC_AMORT-00364",
@@ -7750,7 +8114,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00365",
@@ -7770,7 +8135,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CALLABLE-00366",
@@ -7790,7 +8156,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00367",
@@ -7810,7 +8177,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00368",
@@ -7830,7 +8198,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00369",
@@ -7850,7 +8219,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "MONTHLY-00370",
@@ -7870,7 +8240,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00371",
@@ -7890,7 +8261,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00372",
@@ -7910,7 +8282,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00373",
@@ -7930,7 +8303,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00374",
@@ -7950,7 +8324,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00375",
@@ -7970,7 +8345,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00376",
@@ -7990,7 +8366,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00377",
@@ -8010,7 +8387,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "NBFC_AMORT-00378",
@@ -8039,7 +8417,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "PSU-00379",
@@ -8059,7 +8438,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00380",
@@ -8079,7 +8459,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00381",
@@ -8099,7 +8480,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "MONTHLY-00382",
@@ -8119,7 +8501,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00383",
@@ -8139,7 +8522,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CALLABLE-00384",
@@ -8164,7 +8548,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00385",
@@ -8184,7 +8569,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CALLABLE-00386",
@@ -8209,7 +8595,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00387",
@@ -8229,7 +8616,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CALLABLE-00388",
@@ -8254,7 +8642,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00389",
@@ -8283,7 +8672,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00390",
@@ -8303,7 +8693,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00391",
@@ -8323,7 +8714,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "ZERO-00392",
@@ -8343,7 +8735,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "CORP-00393",
@@ -8363,7 +8756,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00394",
@@ -8383,7 +8777,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CALLABLE-00395",
@@ -8408,7 +8803,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00396",
@@ -8428,7 +8824,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "SDL-00397",
@@ -8448,7 +8845,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00398",
@@ -8468,7 +8866,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00399",
@@ -8488,7 +8887,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00400",
@@ -8508,7 +8908,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00401",
@@ -8528,7 +8929,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00402",
@@ -8548,7 +8950,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "STEP_UP-00403",
@@ -8573,7 +8976,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00404",
@@ -8593,7 +8997,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "GSEC-00405",
@@ -8613,7 +9018,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CALLABLE-00406",
@@ -8638,7 +9044,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00407",
@@ -8658,7 +9065,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "NBFC_AMORT-00408",
@@ -8687,7 +9095,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "PSU-00409",
@@ -8707,7 +9116,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "MONTHLY-00410",
@@ -8727,7 +9137,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00411",
@@ -8747,7 +9158,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00412",
@@ -8767,7 +9179,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "NBFC_AMORT-00413",
@@ -8796,7 +9209,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00414",
@@ -8816,7 +9230,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "PSU-00415",
@@ -8836,7 +9251,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "ZERO-00416",
@@ -8856,7 +9272,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "SDL-00417",
@@ -8876,7 +9293,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "GSEC-00418",
@@ -8896,7 +9314,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "STEP_UP-00419",
@@ -8916,7 +9335,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00420",
@@ -8936,7 +9356,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00421",
@@ -8956,7 +9377,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00422",
@@ -8976,7 +9398,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CALLABLE-00423",
@@ -9001,7 +9424,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00424",
@@ -9021,7 +9445,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00425",
@@ -9041,7 +9466,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "GSEC-00426",
@@ -9061,7 +9487,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00427",
@@ -9081,7 +9508,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "MONTHLY-00428",
@@ -9101,7 +9529,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "SDL-00429",
@@ -9121,7 +9550,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "GSEC-00430",
@@ -9141,7 +9571,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00431",
@@ -9161,7 +9592,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00432",
@@ -9181,7 +9613,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00433",
@@ -9201,7 +9634,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00434",
@@ -9221,7 +9655,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00435",
@@ -9241,7 +9676,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00436",
@@ -9261,7 +9697,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00437",
@@ -9281,7 +9718,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00438",
@@ -9301,7 +9739,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CALLABLE-00439",
@@ -9326,7 +9765,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00440",
@@ -9346,7 +9786,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "GSEC-00441",
@@ -9366,7 +9807,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "PSU-00442",
@@ -9386,7 +9828,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "NBFC_AMORT-00443",
@@ -9415,7 +9858,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "SDL-00444",
@@ -9435,7 +9879,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00445",
@@ -9455,7 +9900,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00446",
@@ -9475,7 +9921,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00447",
@@ -9495,7 +9942,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00448",
@@ -9515,7 +9963,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "SDL-00449",
@@ -9535,7 +9984,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "NBFC_AMORT-00450",
@@ -9555,7 +10005,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00451",
@@ -9575,7 +10026,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "ZERO-00452",
@@ -9595,7 +10047,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "SDL-00453",
@@ -9615,7 +10068,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "MONTHLY-00454",
@@ -9635,7 +10089,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CALLABLE-00455",
@@ -9660,7 +10115,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "STEP_UP-00456",
@@ -9685,7 +10141,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "NBFC_AMORT-00457",
@@ -9714,7 +10171,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "GSEC-00458",
@@ -9734,7 +10192,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "SDL-00459",
@@ -9754,7 +10213,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "GSEC-00460",
@@ -9774,7 +10234,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00461",
@@ -9794,7 +10255,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "STEP_UP-00462",
@@ -9819,7 +10281,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00463",
@@ -9839,7 +10302,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "CORP-00464",
@@ -9859,7 +10323,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00465",
@@ -9879,7 +10344,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "PSU-00466",
@@ -9899,7 +10365,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "ZERO-00467",
@@ -9919,7 +10386,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "ZERO-00468",
@@ -9939,7 +10407,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "ZERO-00469",
@@ -9959,7 +10428,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "SDL-00470",
@@ -9979,7 +10449,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00471",
@@ -9999,7 +10470,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00472",
@@ -10019,7 +10491,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CORP-00473",
@@ -10039,7 +10512,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00474",
@@ -10059,7 +10533,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "PSU-00475",
@@ -10079,7 +10554,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "PSU-00476",
@@ -10099,7 +10575,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "SDL-00477",
@@ -10119,7 +10596,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CALLABLE-00478",
@@ -10144,7 +10622,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "CALLABLE-00479",
@@ -10169,7 +10648,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00480",
@@ -10189,7 +10669,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CORP-00481",
@@ -10209,7 +10690,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00482",
@@ -10229,7 +10711,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "PSU-00483",
@@ -10249,7 +10732,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "MONTHLY-00484",
@@ -10269,7 +10753,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "SDL-00485",
@@ -10289,7 +10774,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CORP-00486",
@@ -10309,7 +10795,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "PSU-00487",
@@ -10329,7 +10816,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "PSU-00488",
@@ -10349,7 +10837,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "CORP-00489",
@@ -10369,7 +10858,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "SDL-00490",
@@ -10389,7 +10879,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "SDL"
  },
  {
   "bond_id": "CALLABLE-00491",
@@ -10414,7 +10905,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "GSEC-00492",
@@ -10434,7 +10926,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "GSEC"
  },
  {
   "bond_id": "ZERO-00493",
@@ -10454,7 +10947,8 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  },
  {
   "bond_id": "PSU-00494",
@@ -10474,7 +10968,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "PSU-00495",
@@ -10494,7 +10989,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "PSU"
  },
  {
   "bond_id": "NBFC_AMORT-00496",
@@ -10523,7 +11019,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "CORP-00497",
@@ -10543,7 +11040,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "CORP"
  },
  {
   "bond_id": "MONTHLY-00498",
@@ -10563,7 +11061,8 @@
   "ex_coupon_days": 15,
   "yield_convention": "SEBI_XIRR",
   "sebi_holiday_rule": true,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "NBFC"
  },
  {
   "bond_id": "ZERO-00499",
@@ -10583,6 +11082,7 @@
   "ex_coupon_days": 0,
   "yield_convention": "STREET",
   "sebi_holiday_rule": false,
-  "currency": "INR"
+  "currency": "INR",
+  "sector": "ZERO"
  }
 ]

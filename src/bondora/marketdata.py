@@ -42,16 +42,19 @@ class MidQuote:
 @dataclass(frozen=True)
 class Rejection:
     quote: Quote
-    reason: str  # one of: non-finite, one-sided, non-positive, crossed, future, stale, wide, superseded
+    reason: str  # non-finite, one-sided, non-positive, out-of-range, crossed, future, stale, wide, superseded
 
 
-def _reason(qt: Quote, asof: datetime, max_age: timedelta, max_spread_pct: Decimal) -> str | None:
+def _reason(qt: Quote, asof: datetime, max_age: timedelta, max_spread_pct: Decimal,
+            max_price: Decimal) -> str | None:
     if qt.bid is None or qt.ask is None:
         return "one-sided"
     if not (qt.bid.is_finite() and qt.ask.is_finite()):
         return "non-finite"
     if qt.bid <= 0 or qt.ask <= 0:
         return "non-positive"
+    if qt.ask > max_price:
+        return "out-of-range"
     if qt.bid > qt.ask:
         return "crossed"
     if qt.timestamp > asof:
@@ -67,7 +70,8 @@ def _reason(qt: Quote, asof: datetime, max_age: timedelta, max_spread_pct: Decim
 
 @pinned
 def clean_quotes(quotes: list[Quote], asof: datetime, max_age: timedelta = timedelta(hours=4),
-                 max_spread_pct: Decimal = Decimal("2")) -> tuple[dict[str, MidQuote], list[Rejection]]:
+                 max_spread_pct: Decimal = Decimal("2"),
+                 max_price: Decimal = Decimal("1000")) -> tuple[dict[str, MidQuote], list[Rejection]]:
     """Return ({bond_id: best valid mid}, [rejections]).
 
     Per bond the latest valid quote wins; ties on timestamp go to the tighter spread, then
@@ -76,7 +80,7 @@ def clean_quotes(quotes: list[Quote], asof: datetime, max_age: timedelta = timed
     rejected: list[Rejection] = []
     candidates: dict[str, list[Quote]] = {}
     for qt in quotes:
-        why = _reason(qt, asof, max_age, max_spread_pct)
+        why = _reason(qt, asof, max_age, max_spread_pct, max_price)
         if why:
             rejected.append(Rejection(qt, why))
         else:

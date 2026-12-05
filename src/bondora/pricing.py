@@ -20,7 +20,7 @@ from datetime import date
 from decimal import Decimal, localcontext
 
 from .calendar import WEEKENDS_ONLY, HolidayCalendar, add_months
-from .cashflows import CashFlow, build_cashflows, period_fraction
+from .cashflows import CashFlow, build_cashflows, is_thirty_360, period_fraction
 from .conventions import Frequency, YieldConvention
 from .errors import ConvergenceError, ValidationError
 from .instruments import HUNDRED, BondSpec
@@ -30,6 +30,8 @@ ZERO = Decimal(0)
 ONE = Decimal(1)
 _YIELD_TOL = Decimal("1e-28")
 _MAX_ITER = 400
+MAX_PRICE = Decimal("1e6")         # per 100 face; anything above is a data error, not a bond
+MAX_FACE_AMOUNT = Decimal("1e15")  # Rs 1e15 = 100 lakh crore, far above any single trade
 FIXED_DP = 25  # decimal places of reported prices (far below a paisa per crore)
 
 
@@ -90,19 +92,27 @@ class BondPricer:
                 return i
         raise ValidationError(f"{self.spec.bond_id}: settlement {settle} outside the schedule")
 
-    def _regular_fraction(self, ref_end: date) -> Decimal:
-        """Year fraction of one regular coupon period ending at ref_end."""
+    def _regular_start(self, ref_end: date) -> date:
+        """Start of the regular (notional) coupon period ending at ref_end, on the maturity grid."""
         months = self.spec.frequency.months
         k = 0
         while add_months(self.spec.maturity_date, -k * months, self.spec.eom) > ref_end:
             k += 1
-        start = add_months(self.spec.maturity_date, -(k + 1) * months, self.spec.eom)
         if add_months(self.spec.maturity_date, -k * months, self.spec.eom) != ref_end:
-            start = add_months(ref_end, -months, self.spec.eom)
+            return add_months(ref_end, -months, self.spec.eom)
+        return add_months(self.spec.maturity_date, -(k + 1) * months, self.spec.eom)
+
+    def _regular_fraction(self, ref_end: date) -> Decimal:
+        """Year fraction of one regular coupon period ending at ref_end (exactly 1/f for 30/360)."""
+        if is_thirty_360(self.spec.day_count):
+            return ONE / Decimal(int(self.spec.frequency))
+        start = self._regular_start(ref_end)
         return frac_to_dec(period_fraction(self.spec, start, ref_end, ref_end))
 
     def _is_ex(self, settle: date, cur: CashFlow) -> bool:
-        return self.spec.ex_coupon_days > 0 and settle >= cur.ex_date
+        """The current flow belongs to the seller: we are inside its record-date window, or it
+        was already paid (a business-day roll moved payment before a non-business settlement)."""
+        return (self.spec.ex_coupon_days > 0 and settle >= cur.ex_date) or cur.pay_date <= settle
 
     @pinned
     def accrued(self, settle: date) -> Decimal:
@@ -113,15 +123,21 @@ class BondPricer:
         cur = flows[idx]
         with localcontext(CONTEXT):
             frac = frac_to_dec(period_fraction(self.spec, cur.accrual_start, settle, cur.ref_end))
-            acc = cur.notional * cur.rate * frac
+            acc = cur.notional * cur.rate * min(frac, frac_to_dec(cur.accrual_fraction))
             if self._is_ex(settle, cur):
                 acc -= cur.coupon
             return acc
 
     def _buyer_amounts(self, settle: date, flows: list[CashFlow], idx: int) -> list[Decimal]:
-        """Cash the buyer receives from each remaining flow (ex-coupon drops the coupon)."""
-        ex = self._is_ex(settle, flows[idx])
-        return [(f.principal if (i == 0 and ex) else f.amount) for i, f in enumerate(flows[idx:])]
+        """Cash the buyer receives from each remaining flow. In the record-date window the
+        whole current payment (coupon and any redemption) goes to the record-date holder,
+        as in Indian market practice; the final redemption cannot be traded ex."""
+        if self._is_ex(settle, flows[idx]):
+            if idx == len(flows) - 1:
+                raise ValidationError(f"{self.spec.bond_id}: settlement {settle} falls in the record-date "
+                                      "window of the final redemption; the bond is no longer tradable")
+            return [ZERO] + [f.amount for f in flows[idx + 1:]]
+        return [f.amount for f in flows[idx:]]
 
     @pinned
     def future_cashflows(self, settle: date) -> list[tuple[date, Decimal]]:
@@ -147,9 +163,14 @@ class BondPricer:
                 times = [frac_to_dec(period_fraction(self.spec, settle, cur.accrual_end, cur.ref_end))]
                 g = ONE
             else:
-                full = frac_to_dec(period_fraction(self.spec, cur.accrual_start, cur.accrual_end, cur.ref_end))
+                full = frac_to_dec(cur.accrual_fraction)
                 done = frac_to_dec(period_fraction(self.spec, cur.accrual_start, settle, cur.ref_end))
                 w = (full - done) / self._regular_fraction(cur.ref_end)
+                if w <= 0:
+                    # 30/360 can count the last day(s) of a period as zero (e.g. 30-May to a
+                    # 31-May maturity). Discount over the actual days left instead.
+                    start = self._regular_start(cur.ref_end)
+                    w = Decimal((cur.accrual_end - settle).days) / Decimal((cur.ref_end - start).days)
                 times = [w + k for k in range(len(amounts))]
                 g = Decimal(int(self.spec.frequency))
         keep = [(t, a) for t, a in zip(times, amounts) if a != 0]
@@ -183,8 +204,8 @@ class BondPricer:
         tl = self.timeline(settle)
         # Fixed point at 1e-25: with <= 9 integer digits every value fits in 34 significant
         # digits, so clean = dirty - accrued and dirty = clean + accrued are both exact.
-        dirty = quantize(self.dirty_price(tl, y), FIXED_DP)
-        accrued = quantize(tl.accrued, FIXED_DP)
+        dirty = quantize(_bounded(self.dirty_price(tl, y), "dirty price"), FIXED_DP)
+        accrued = quantize(_bounded(tl.accrued, "accrued interest"), FIXED_DP)
         with localcontext(CONTEXT):
             return PriceResult(dirty=dirty, clean=dirty - accrued, accrued=accrued, yield_=y)
 
@@ -206,6 +227,7 @@ class BondPricer:
         clean = _as_decimal(clean, "price")
         if clean <= 0:
             raise ValidationError("price must be positive")
+        _bounded(clean, "price")
         tl = self.timeline(settle)
         with localcontext(CONTEXT):
             return solve_yield(tl, clean + tl.accrued, guess=self.spec.coupon_rate)
@@ -229,8 +251,8 @@ class BondPricer:
     def settlement_amount(self, settle: date, y: Decimal, face_amount: Decimal) -> Decimal:
         """Cash the buyer pays for ``face_amount`` of original face, rounded to 0.01 half-even."""
         face_amount = _as_decimal(face_amount, "face_amount")
-        if face_amount <= 0:
-            raise ValidationError("face_amount must be positive")
+        if not ZERO < face_amount <= MAX_FACE_AMOUNT:
+            raise ValidationError(f"face_amount must be in (0, {MAX_FACE_AMOUNT}]")
         dirty = self.price(settle, y).dirty
         with localcontext(CONTEXT):
             return quantize(dirty * face_amount / HUNDRED, 2)
@@ -282,6 +304,13 @@ def solve_yield(tl: Timeline, target_dirty: Decimal, guess: Decimal = Decimal("0
             return y_new
         y = y_new
     raise ConvergenceError(f"yield solve did not converge (last y={y})")
+
+
+def _bounded(x: Decimal, what: str) -> Decimal:
+    """Reject magnitudes no real bond has; they also exceed the 25-dp fixed-point range."""
+    if not x.is_finite() or abs(x) > MAX_PRICE:
+        raise ValidationError(f"{what} {x:.6E} is outside the supported range (|x| <= {MAX_PRICE} per 100)")
+    return x
 
 
 def _as_decimal(x, name: str) -> Decimal:

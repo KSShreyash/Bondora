@@ -14,7 +14,7 @@ from bondora.pricing import BondPricer
 
 from .strategies import bond_specs, settlement_for, yields
 
-CAL = HolidayCalendar()
+from .strategies import CAL  # noqa: E402  (calendar with holidays)
 REL_TOL = 1e-10
 
 

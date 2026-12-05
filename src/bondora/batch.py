@@ -135,7 +135,7 @@ def _solve_block(b: Block, dirty: np.ndarray, tol: float, max_iter: int) -> np.n
         if not need.any():
             break
         hi = np.where(need, hi * 4.0, hi)
-    ok = (_block_price(b, lo) >= dirty) & (_block_price(b, hi) <= dirty) & (dirty > 0)
+    ok = np.isfinite(dirty) & (dirty > 0) & (_block_price(b, lo) >= dirty) & (_block_price(b, hi) <= dirty)
     y = np.where((lo < 0.07) & (0.07 < hi), 0.07, 0.5 * (lo + hi))
     active = np.flatnonzero(ok)
     for _ in range(max_iter):
@@ -155,13 +155,21 @@ def _solve_block(b: Block, dirty: np.ndarray, tol: float, max_iter: int) -> np.n
         converged = np.abs(step - ya) <= tol * np.maximum(1.0, np.abs(ya))
         y[active], lo[active], hi[active] = step, la, ha
         active = active[~converged]
+    ok[active] = False  # never return an unconverged guess
+    # Final verification: a yield is only reported if it actually reprices the target.
+    safe = np.where(ok, y, 0.0)
+    with np.errstate(over="ignore", invalid="ignore"):
+        repriced = _block_price(b, np.where(1.0 + safe / b.g > 0, safe, 0.0))
+    ok &= np.abs(repriced - dirty) <= 1e-9 * np.maximum(1.0, np.abs(dirty))
     return np.where(ok, y, np.nan)
 
 
 def batch_yield(m: CashflowMatrix, dirty: np.ndarray, tol: float = 1e-14, max_iter: int = 200) -> np.ndarray:
     """Vectorised safeguarded Newton (bisection fallback) for every bond at once.
 
-    Rows that cannot be bracketed return NaN; callers surface them as errors.
+    Rows with no attainable yield (non-finite or non-positive target, outside the bracket),
+    rows that do not converge, and rows whose answer fails to reprice the target within
+    1e-9 relative all return NaN. A wrong yield is never returned silently.
     """
     dirty = _check(m, dirty)
     out = np.empty(len(m))
