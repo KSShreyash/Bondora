@@ -20,7 +20,7 @@ from decimal import Decimal, localcontext
 from enum import Enum
 
 from .errors import ValidationError
-from .precision import CONTEXT
+from .precision import CONTEXT, pinned
 
 
 class Side(str, Enum):
@@ -38,12 +38,14 @@ def _check(qty: Decimal, adv: Decimal, vol: Decimal, k: Decimal) -> None:
         raise ValidationError("average daily volume must be positive")
 
 
+@pinned
 def market_impact(qty: Decimal, adv: Decimal, daily_vol: Decimal, k: Decimal = Decimal(1)) -> Decimal:
     _check(qty, adv, daily_vol, k)
     with localcontext(CONTEXT):
         return k * daily_vol * (qty / adv).sqrt()
 
 
+@pinned
 def execution_price(mid: Decimal, side: Side, qty: Decimal, adv: Decimal, daily_vol: Decimal,
                     k: Decimal = Decimal(1)) -> Decimal:
     impact = market_impact(qty, adv, daily_vol, k)
@@ -54,6 +56,7 @@ def execution_price(mid: Decimal, side: Side, qty: Decimal, adv: Decimal, daily_
     return px
 
 
+@pinned
 def demand_elasticity(mid: Decimal, side: Side, qty: Decimal, adv: Decimal, daily_vol: Decimal,
                       k: Decimal = Decimal(1)) -> Decimal:
     """Price elasticity of demand at this order size: 2P / (P - mid). Infinite at Q = 0."""

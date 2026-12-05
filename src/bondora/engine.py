@@ -33,7 +33,7 @@ from .curve import DiscountCurve, price_from_curve, z_spread
 from .errors import BondoraError
 from .instruments import BondSpec
 from .marketdata import Quote, Rejection, clean_quotes
-from .precision import quantize
+from .precision import pinned, quantize
 from .pricing import BondPricer
 
 STATUS_QUOTED, STATUS_MODEL, STATUS_ERROR = "QUOTED", "MODEL", "ERROR"
@@ -96,14 +96,18 @@ def _analytics(pricer: BondPricer, settle: date, clean: Decimal, status: str, z:
     risk = pricer.risk(settle, ytm)
     ytw, ytw_date = (pricer.yield_to_worst(settle, clean) if pricer.spec.call_schedule
                      else (ytm, pricer.spec.maturity_date))
+    # The mark is authoritative: report it verbatim and derive dirty from it, rather than
+    # re-deriving clean from the solved yield (which could differ in the 25th decimal).
+    clean = quantize(clean, 25)
     return BondResult(
-        bond_id=pricer.spec.bond_id, status=status, clean=px.clean, dirty=px.dirty, accrued=px.accrued,
+        bond_id=pricer.spec.bond_id, status=status, clean=clean, dirty=clean + px.accrued, accrued=px.accrued,
         ytm=ytm, ytw=ytw, ytw_date=ytw_date, macaulay=risk.macaulay_duration,
         modified=risk.modified_duration, convexity=risk.convexity, dv01=risk.dv01,
         elasticity=risk.yield_elasticity, z_spread_bps=None if z is None else z * 1e4,
     )
 
 
+@pinned
 def _price_quoted(args) -> BondResult:
     spec, cal, settle, curve, mid = args
     try:
@@ -114,6 +118,7 @@ def _price_quoted(args) -> BondResult:
         return BondResult(spec.bond_id, STATUS_ERROR, f"{type(exc).__name__}: {exc}")
 
 
+@pinned
 def _price_model(args) -> BondResult:
     spec, cal, settle, curve, z = args
     try:
@@ -144,6 +149,7 @@ class PricingEngine:
         with ProcessPoolExecutor(max_workers=workers) as pool:
             return list(pool.map(fn, jobs, chunksize=max(1, len(jobs) // (workers * 4))))
 
+    @pinned
     def price_portfolio(self, specs: Sequence[BondSpec], settle: date, curve: DiscountCurve,
                         quotes: Sequence[Quote], asof: datetime, *, workers: int = 1,
                         max_quote_age: timedelta = timedelta(days=1),

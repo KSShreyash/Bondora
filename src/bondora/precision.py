@@ -23,3 +23,18 @@ def quantize(x: Decimal, places: int) -> Decimal:
     """Round to a fixed number of decimal places, half-even."""
     with localcontext(CONTEXT):
         return x.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_EVEN)
+
+
+def pinned(fn):
+    """Run ``fn`` under the engine's decimal context, whatever the caller's context is.
+
+    Every public entry point that does Decimal arithmetic is wrapped, so results never
+    depend on ambient interpreter state (a determinism requirement)."""
+    import functools
+
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        with localcontext(CONTEXT):
+            return fn(*args, **kwargs)
+
+    return wrapper

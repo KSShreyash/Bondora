@@ -24,7 +24,7 @@ from .cashflows import CashFlow, build_cashflows, period_fraction
 from .conventions import Frequency, YieldConvention
 from .errors import ConvergenceError, ValidationError
 from .instruments import HUNDRED, BondSpec
-from .precision import CONTEXT, frac_to_dec, quantize
+from .precision import CONTEXT, frac_to_dec, pinned, quantize
 
 ZERO = Decimal(0)
 ONE = Decimal(1)
@@ -69,6 +69,7 @@ class Timeline:
 class BondPricer:
     """Prices one instrument. Cash flows are built once and reused across settlements."""
 
+    @pinned
     def __init__(self, spec: BondSpec, cal: HolidayCalendar = WEEKENDS_ONLY,
                  flows: list[CashFlow] | None = None):
         self.spec = spec
@@ -103,6 +104,7 @@ class BondPricer:
     def _is_ex(self, settle: date, cur: CashFlow) -> bool:
         return self.spec.ex_coupon_days > 0 and settle >= cur.ex_date
 
+    @pinned
     def accrued(self, settle: date) -> Decimal:
         self._check_settle(settle)
         return self._accrued(settle, self.flows, self._current_index(settle, self.flows))
@@ -121,6 +123,7 @@ class BondPricer:
         ex = self._is_ex(settle, flows[idx])
         return [(f.principal if (i == 0 and ex) else f.amount) for i, f in enumerate(flows[idx:])]
 
+    @pinned
     def future_cashflows(self, settle: date) -> list[tuple[date, Decimal]]:
         """(payment date, amount) pairs the buyer receives when settling on ``settle``."""
         self._check_settle(settle)
@@ -128,6 +131,7 @@ class BondPricer:
         amounts = self._buyer_amounts(settle, self.flows, idx)
         return [(f.pay_date, a) for f, a in zip(self.flows[idx:], amounts) if a != 0]
 
+    @pinned
     def timeline(self, settle: date, flows: list[CashFlow] | None = None) -> Timeline:
         flows = self.flows if flows is None else flows
         self._check_settle(settle)
@@ -169,9 +173,11 @@ class BondPricer:
             return p, s1, s2, base
 
     @staticmethod
+    @pinned
     def dirty_price(tl: Timeline, y: Decimal) -> Decimal:
         return BondPricer._moments(tl, y)[0]
 
+    @pinned
     def price(self, settle: date, y: Decimal) -> PriceResult:
         y = _as_decimal(y, "yield")
         tl = self.timeline(settle)
@@ -182,6 +188,7 @@ class BondPricer:
         with localcontext(CONTEXT):
             return PriceResult(dirty=dirty, clean=dirty - accrued, accrued=accrued, yield_=y)
 
+    @pinned
     def risk(self, settle: date, y: Decimal) -> RiskResult:
         y = _as_decimal(y, "yield")
         tl = self.timeline(settle)
@@ -194,6 +201,7 @@ class BondPricer:
             return RiskResult(macaulay_duration=mac, modified_duration=mod, convexity=conv,
                               dv01=mod * p / Decimal(10000), yield_elasticity=-mod * y)
 
+    @pinned
     def yield_from_clean(self, settle: date, clean: Decimal) -> Decimal:
         clean = _as_decimal(clean, "price")
         if clean <= 0:
@@ -202,6 +210,7 @@ class BondPricer:
         with localcontext(CONTEXT):
             return solve_yield(tl, clean + tl.accrued, guess=self.spec.coupon_rate)
 
+    @pinned
     def yield_to_worst(self, settle: date, clean: Decimal) -> tuple[Decimal, date]:
         """Minimum of yield-to-maturity and yield-to-call over future call dates."""
         best = (self.yield_from_clean(settle, clean), self.spec.maturity_date)
@@ -216,6 +225,7 @@ class BondPricer:
                 best = (y, call_date)
         return best
 
+    @pinned
     def settlement_amount(self, settle: date, y: Decimal, face_amount: Decimal) -> Decimal:
         """Cash the buyer pays for ``face_amount`` of original face, rounded to 0.01 half-even."""
         face_amount = _as_decimal(face_amount, "face_amount")
@@ -239,6 +249,7 @@ def _truncate_at_call(flows: list[CashFlow], call_date: date, call_price: Decima
     return out
 
 
+@pinned
 def solve_yield(tl: Timeline, target_dirty: Decimal, guess: Decimal = Decimal("0.05")) -> Decimal:
     """Safeguarded Newton: Newton steps on the analytic derivative, falling back to
     bisection whenever a step leaves the current bracket. Price is strictly decreasing

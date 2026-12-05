@@ -1,0 +1,6 @@
+{
+ "settle_date": "2026-12-07",
+ "asof": "2026-12-04T17:00:00",
+ "max_quote_age_hours": 24,
+ "max_spread_pct": "2"
+}

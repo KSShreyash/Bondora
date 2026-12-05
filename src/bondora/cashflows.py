@@ -12,7 +12,7 @@ from .conventions import Frequency
 from .daycount import year_fraction
 from .errors import ValidationError
 from .instruments import HUNDRED, BondSpec
-from .precision import PREC, frac_to_dec
+from .precision import PREC, frac_to_dec, pinned
 from .schedule import Period, generate_schedule, unadjusted_dates
 
 
@@ -31,6 +31,7 @@ class CashFlow:
     principal: Decimal         # cash paid for the retired notional (premium-aware)
 
     @property
+    @pinned
     def amount(self) -> Decimal:
         return self.coupon + self.principal
 
@@ -50,6 +51,7 @@ def _check_on_schedule(spec: BondSpec, what: str, dates: list[date]) -> None:
             raise ValidationError(f"{spec.bond_id}: {what} date {d} is not a coupon date")
 
 
+@pinned
 def build_cashflows(spec: BondSpec, cal: HolidayCalendar) -> list[CashFlow]:
     _check_on_schedule(spec, "amortisation", [d for d, _ in spec.amortization])
     _check_on_schedule(spec, "call", [d for d, _ in spec.call_schedule])

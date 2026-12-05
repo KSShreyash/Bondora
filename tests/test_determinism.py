@@ -55,3 +55,28 @@ def test_sample_generator_is_seed_deterministic():
     b = generate_term_sheets(50, seed=3, asof=SETTLE)
     c = generate_term_sheets(50, seed=4, asof=SETTLE)
     assert a == b and a != c
+
+
+def test_engine_is_independent_of_the_callers_decimal_context():
+    # Regression: CashFlow.amount used the ambient context, so results changed with the
+    # caller's decimal precision. Every engine operation must pin its own context.
+    import decimal
+    from decimal import Decimal as D
+
+    specs = generate_term_sheets(25, seed=13, asof=SETTLE)
+
+    def snapshot():
+        out = []
+        for s in specs:
+            p = BondPricer(s, CAL)
+            y = p.yield_from_clean(SETTLE, D("97.125"))
+            r = p.risk(SETTLE, y)
+            out.append((y, p.price(SETTLE, y), r, p.settlement_amount(SETTLE, y, D("5000000"))))
+        return out
+
+    with decimal.localcontext(decimal.Context(prec=34, rounding=decimal.ROUND_HALF_EVEN)):
+        reference = snapshot()
+    for ctx in (decimal.Context(prec=6), decimal.Context(prec=28, rounding=decimal.ROUND_DOWN),
+                decimal.Context(prec=60, rounding=decimal.ROUND_CEILING)):
+        with decimal.localcontext(ctx):
+            assert snapshot() == reference

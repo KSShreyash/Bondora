@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal, localcontext
 
-from .precision import CONTEXT
+from .precision import CONTEXT, pinned
 
 HUNDRED = Decimal(100)
 
@@ -34,6 +34,7 @@ class MidQuote:
     timestamp: datetime
 
     @property
+    @pinned
     def spread(self) -> Decimal:
         return self.ask - self.bid
 
@@ -64,6 +65,7 @@ def _reason(qt: Quote, asof: datetime, max_age: timedelta, max_spread_pct: Decim
     return None
 
 
+@pinned
 def clean_quotes(quotes: list[Quote], asof: datetime, max_age: timedelta = timedelta(hours=4),
                  max_spread_pct: Decimal = Decimal("2")) -> tuple[dict[str, MidQuote], list[Rejection]]:
     """Return ({bond_id: best valid mid}, [rejections]).

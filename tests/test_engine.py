@@ -88,3 +88,18 @@ def test_unquoted_bonds_use_peer_implied_spread(world):
     res = run(specs, curve, quotes)
     model = [r for r in res.results if r.status == "MODEL"]
     assert model and all(r.z_spread_bps is not None for r in model)
+
+
+def test_quoted_mark_is_authoritative_clean_price_exactly():
+    # Regression: clean used to be re-derived as price(ytm) - accrued, drifting 1e-25 from the mark.
+    from bondora.engine import _price_quoted
+    from bondora.io import spec_from_dict
+    spec = spec_from_dict({"bond_id": "MONTHLY-00183", "issue_date": "2026-05-13", "maturity_date": "2066-05-13",
+                           "coupon_rate": "0.1033", "frequency": 12, "day_count": "ACT/ACT ISDA",
+                           "ex_coupon_days": 15, "yield_convention": "SEBI_XIRR", "sebi_holiday_rule": True})
+    curve = bootstrap_par_curve(date(2026, 12, 7), *generate_par_curve(seed=7))
+    from bondora.cli import _sample_calendar_dates
+    cal = HolidayCalendar(_sample_calendar_dates())
+    r = _price_quoted((spec, cal, date(2026, 12, 7), curve, D("99.39")))
+    assert r.clean == D("99.39")
+    assert r.dirty == r.clean + r.accrued
