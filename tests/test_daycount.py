@@ -48,6 +48,14 @@ def test_act_act_icma_long_first_period_spans_two_notional_periods():
     assert got == F(1, 2) + F(153, 2 * 184)
 
 
+def test_act_act_icma_notional_periods_follow_the_maturity_anchored_grid():
+    # Monthly bond maturing 31-Dec-2000 without EOM: the grid has 31-Jan and 29-Feb(clamped),
+    # so 31-Jan..29-Feb is a full regular period (1/12), not a stub measured from 29-Jan.
+    got = year_fraction(date(2000, 1, 31), date(2000, 2, 29), DC.ACT_ACT_ICMA,
+                        ref_end=date(2000, 2, 29), freq=Frequency.MONTHLY, anchor=date(2000, 12, 31))
+    assert got == F(1, 12)
+
+
 def test_act_act_icma_requires_reference_period():
     with pytest.raises(ValidationError):
         year_fraction(date(2024, 1, 1), date(2024, 7, 1), DC.ACT_ACT_ICMA)

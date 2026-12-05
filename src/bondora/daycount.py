@@ -78,26 +78,36 @@ def _act_365l(a: date, b: date, freq: Frequency | None) -> Fraction:
     return Fraction(_days(a, b), denom)
 
 
-def _act_act_icma(a: date, b: date, ref_end: date | None, freq: Frequency | None, eom: bool) -> Fraction:
+def _act_act_icma(a: date, b: date, ref_end: date | None, freq: Frequency | None, eom: bool,
+                  anchor: date | None) -> Fraction:
     """ICMA rule 251. Walk notional coupon periods back from ``ref_end`` (the regular
     period end the accrual belongs to); each piece contributes days / (f * notional days).
-    This handles regular periods and short and long stubs with a single rule."""
+    This handles regular periods and short and long stubs with a single rule.
+
+    Notional dates come from the same maturity-anchored grid the schedule uses
+    (``anchor``), so month-end clamping (e.g. 31-Jan -> 29-Feb) does not create false stubs.
+    """
     if ref_end is None or freq is None or freq is Frequency.ZERO:
         raise ValidationError("ACT/ACT ICMA needs a reference period end and a coupon frequency")
     if a == b:
         return Fraction(0)
-    f = int(freq)
+    f, months = int(freq), freq.months
+    anchor = anchor or ref_end
+    k = 0  # locate ref_end on the anchor grid
+    while add_months(anchor, -k * months, eom) > ref_end:
+        k += 1
+    if add_months(anchor, -k * months, eom) != ref_end:  # off-grid: anchor on ref_end itself
+        anchor, k = ref_end, 0
     total = Fraction(0)
-    n_end = ref_end
-    # A coupon period can end after b (accrued interest to settlement) - start from it anyway.
     while True:
-        n_start = add_months(n_end, -freq.months, eom)
+        n_end = add_months(anchor, -k * months, eom)
+        n_start = add_months(anchor, -(k + 1) * months, eom)
         lo, hi = max(a, n_start), min(b, n_end)
         if hi > lo:
             total += Fraction(_days(lo, hi), f * _days(n_start, n_end))
         if n_start <= a:
             break
-        n_end = n_start
+        k += 1
     return total
 
 
@@ -110,16 +120,17 @@ def year_fraction(
     freq: Frequency | None = None,
     maturity: date | None = None,
     eom: bool = False,
+    anchor: date | None = None,
 ) -> Fraction:
     """Exact year fraction between ``start`` and ``end`` under ``dc``.
 
     ``ref_end``/``freq``/``eom`` are used by ACT/ACT ICMA (and ``freq`` by ACT/365L);
-    ``maturity`` by 30E/360 ISDA.
+    ``maturity`` by 30E/360 ISDA; ``anchor`` is the date the coupon grid rolls from (maturity).
     """
     if end < start:
         raise ValidationError(f"day count end {end} precedes start {start}")
     if dc is DayCount.ACT_ACT_ICMA:
-        return _act_act_icma(start, end, ref_end, freq, eom)
+        return _act_act_icma(start, end, ref_end, freq, eom, anchor)
     if start == end:
         return Fraction(0)
     if dc is DayCount.ACT_365F:
