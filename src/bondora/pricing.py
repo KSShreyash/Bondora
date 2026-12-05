@@ -116,14 +116,25 @@ class BondPricer:
                 acc -= cur.coupon
             return acc
 
+    def _buyer_amounts(self, settle: date, flows: list[CashFlow], idx: int) -> list[Decimal]:
+        """Cash the buyer receives from each remaining flow (ex-coupon drops the coupon)."""
+        ex = self._is_ex(settle, flows[idx])
+        return [(f.principal if (i == 0 and ex) else f.amount) for i, f in enumerate(flows[idx:])]
+
+    def future_cashflows(self, settle: date) -> list[tuple[date, Decimal]]:
+        """(payment date, amount) pairs the buyer receives when settling on ``settle``."""
+        self._check_settle(settle)
+        idx = self._current_index(settle, self.flows)
+        amounts = self._buyer_amounts(settle, self.flows, idx)
+        return [(f.pay_date, a) for f, a in zip(self.flows[idx:], amounts) if a != 0]
+
     def timeline(self, settle: date, flows: list[CashFlow] | None = None) -> Timeline:
         flows = self.flows if flows is None else flows
         self._check_settle(settle)
         idx = self._current_index(settle, flows)
         cur = flows[idx]
         accrued = self._accrued(settle, flows, idx)
-        ex = self._is_ex(settle, cur)
-        amounts = [(f.principal if (i == 0 and ex) else f.amount) for i, f in enumerate(flows[idx:])]
+        amounts = self._buyer_amounts(settle, flows, idx)
         with localcontext(CONTEXT):
             if self.spec.yield_convention is YieldConvention.SEBI_XIRR:
                 times = [Decimal((f.pay_date - settle).days) / Decimal(365) for f in flows[idx:]]
