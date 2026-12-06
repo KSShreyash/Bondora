@@ -34,6 +34,18 @@ This builds a digest-pinned image and runs, end to end, in about 1 minute:
    re-verified on the output)
 3. `bondora bench --quick`, which reports latency percentiles and throughput
 
+**Everything plus the web workbench, in one command.** Runs the same three steps, then keeps the UI
+open at <http://localhost:8000> (API docs at `/docs`) until you press Ctrl+C:
+
+```bash
+docker build -t bondora . && docker run --rm -p 8000:8000 bondora up      # bash, cmd, PowerShell 7
+```
+```powershell
+docker build -t bondora .; if ($?) { docker run --rm -p 8000:8000 bondora up }   # Windows PowerShell 5.1
+```
+
+`make up` does the same.
+
 Other entry points:
 
 | Command | What it does |
