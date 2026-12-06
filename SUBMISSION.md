@@ -1,8 +1,8 @@
 **Submission Header:** Problem 1 – High-Precision Bond Pricing Engine
 **Candidate Name:** Kumar Shreyash
-**Institution & Roll Identifier:** Vellore Institute of Technology | [ROLL NUMBER]
+**Institution & Roll Identifier:** Vellore Institute of Technology, Chennai | 23BCE1882
 **GitHub Repository Link:** https://github.com/KSShreyash/Bondora
-**Target Commit Hash:** [FROZEN COMMIT SHA]
+**Target Commit Hash:** 2db87f22ab148336be35b24b633fb6fcf2db9946
 
 ## 1. Problem Definition
 Counterparties must compute identical settlement amounts while desks reprice whole books. The engine must be exact (paisa-correct), deterministic (identical bits for identical inputs) and fast in bulk
