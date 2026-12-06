@@ -29,7 +29,7 @@ including property-based fuzzing, and see measured throughput numbers.
 - Term-sheet model: fixed, zero-coupon, amortising, step-up, callable (YTW).
 - Day-count library: ACT/ACT ICMA, ACT/ACT ISDA, ACT/365F, ACT/360, ACT/364, 30/360 US,
   30E/360, 30E/360 ISDA, ACT/365L.
-- Schedule generation: backward/forward roll, short/long front stubs, end-of-month rule,
+- Schedule generation: backward roll anchored on maturity, short/long front stubs, end-of-month rule,
   business-day conventions (Following, Modified Following, Preceding, Unadjusted) over a
   pluggable holiday calendar.
 - Pricing: price↔yield (street periodic compounding, SEBI XIRR annual ACT/365), clean/dirty/
@@ -40,7 +40,7 @@ including property-based fuzzing, and see measured throughput numbers.
 - Price elasticity: (a) price–yield elasticity (analytic), (b) size-dependent execution price
   via a square-root market-impact demand model, both with stated assumptions.
 - Two engines: an **exact reference engine** (Python `Decimal`, 34 digits) and a **vectorised
-  batch engine** (NumPy float64), with a parity test that keeps them within 1e-9 relative error.
+  batch engine** (NumPy float64), with a parity test that keeps them within 1e-10.
 - Interfaces: CLI pipeline (one command), REST API (FastAPI), small web UI term-sheet
   calculator.
 - Tests: unit, known-value, edge-case, property-based (Hypothesis) invariants, determinism.
@@ -77,21 +77,21 @@ and proving they agree.
 
 ```
 src/bondora/
-  conventions.py   enums: DayCount, Frequency, BusinessDayConvention, YieldConvention, StubType
+  conventions.py   enums: DayCount, Frequency, BDC, YieldConvention
   calendar.py      HolidayCalendar (weekends + holiday set), business-day adjustment, date math
-  daycount.py      year_fraction(start, end, convention, ref_start, ref_end, freq) -> Fraction-exact
+  daycount.py      year_fraction(start, end, dc, *, ref_end, freq, maturity, eom, anchor) -> Fraction
   schedule.py      generate_schedule(term sheet) -> periods (unadjusted/adjusted, ref periods)
   instruments.py   BondSpec (validated term sheet: amortisation, step-ups, call schedule)
   cashflows.py     build_cashflows(spec, calendar) -> list[CashFlow]
-  pricing.py       reference engine (Decimal): accrued, price_from_yield, yield_from_price (Newton +
-                   Brent fallback), risk measures, YTW
+  pricing.py       reference engine (Decimal): accrued, price, yield_from_clean (safeguarded
+                   Newton, bisection fallback), risk measures, YTW, settlement amount
   curve.py         DiscountCurve (log-linear DF interpolation), bootstrap from par yields, Z-spread
   marketdata.py    Quote validation and cleaning, snapshot loading (CSV/JSON)
   elasticity.py    price–yield elasticity, square-root impact execution pricing
   batch.py         vectorised engine: padded cash-flow matrices, batched price/yield/risk
   engine.py        PricingEngine facade: request -> result, deterministic ordering
   io.py            loaders for term sheets / market data, result writers
-  cli.py           `bondora run|price|serve|bench`
+  cli.py           `bondora generate|run|bench|serve`
   api.py           FastAPI app + static UI
   web/index.html   term-sheet calculator UI
 ```
@@ -129,21 +129,21 @@ Z-spread, risk), cross-check reference vs batch engines, write `out/results.csv`
 ### Precision model
 - Reference engine: `decimal.Context(prec=34, rounding=ROUND_HALF_EVEN)` (IEEE decimal128 precision).
   Day-count fractions are computed as exact `Fraction`s, then converted.
-- Output rounding is configurable per field (default: price 6 dp, accrued 6 dp, yield 8 dp, money to
-  paisa with half-even).
-- Batch engine: float64, with parity asserted to ≤1e-9 relative (≈1e-7 per 100 face).
+- Reported prices are fixed-point at 25 dp, so `dirty == clean + accrued` holds exactly. The CSV
+  presentation layer rounds half-even (prices and risk 6 dp, yields 8 dp).
+- Batch engine: float64, with parity asserted to ≤1e-10 (about 1e-14 observed).
 
 ## 6. Invariants (tested)
 1. Dirty = Clean + Accrued (exact in Decimal).
 2. Price is strictly decreasing and convex in yield.
-3. Round-trip yield→price→yield within 1e-10.
+3. Round-trip yield→price→yield within 1e-15.
 4. Σ principal repayments = face value. No negative cash flows.
-5. Accrued is 0 at period start and in [0, coupon) within a period.
+5. Accrued is 0 at period start and in [0, coupon) within a period (negative only inside a record-date window).
 6. ACT/ACT ICMA regular period fraction = 1/f exactly. ISDA fractions are additive.
 7. Schedule dates strictly increase, end at maturity, and stubs are within limits.
-8. Par bond (coupon = yield) on a coupon date prices at exactly 100.
+8. Par bond (coupon = yield) on a coupon date prices at its outstanding notional (exactly 100 for bullets).
 9. Analytic duration/convexity match finite differences.
-10. Batch engine ≈ reference engine (≤1e-9 rel) on randomised portfolios.
+10. Batch engine ≈ reference engine (≤1e-10) on randomised portfolios.
 11. Determinism: identical output hash under input permutation and different chunk sizes.
 12. YTW ≤ YTM for callable bonds. Execution price is monotone in size.
 13. Invalid inputs are rejected with typed errors (maturity ≤ issue, yield ≤ −f, NaN, negative face…).
