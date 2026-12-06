@@ -20,6 +20,12 @@ make run
 docker build -t bondora . && docker run --rm bondora
 ```
 
+On Windows PowerShell 5.1, which does not support `&&`:
+
+```powershell
+docker build -t bondora .; if ($?) { docker run --rm bondora }
+```
+
 This builds a digest-pinned image and runs, end to end, in about 1 minute:
 
 1. the full test suite: 213 unit, known-value, adversarial and property-based invariant tests
