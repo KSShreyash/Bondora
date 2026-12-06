@@ -182,6 +182,19 @@ def test_yield_to_worst_picks_call_for_premium_bond():
     assert ytw < ytm and when == date(2012, 11, 15)
 
 
+def test_yield_to_worst_skips_a_call_whose_record_window_contains_settlement():
+    # Found on an out-of-sample book: a call 2 days after settlement, inside its 15-day record
+    # window, was treated as the final redemption and failed the whole bond. The buyer can
+    # receive nothing on that call, so it is not a candidate; later calls and maturity are.
+    s = bond(coupon_rate=D("0.10"), ex_coupon_days=15,
+             call_schedule=((date(2012, 11, 15), D("100")), (date(2014, 11, 15), D("100"))))
+    pricer = BondPricer(s, CAL)
+    settle, clean = date(2012, 11, 13), D("112")
+    ytw, when = pricer.yield_to_worst(settle, clean)
+    assert when == date(2014, 11, 15)
+    assert ytw < pricer.yield_from_clean(settle, clean)
+
+
 def test_yield_to_worst_is_maturity_for_discount_bond():
     s = bond(coupon_rate=D("0.03"), call_schedule=((date(2012, 11, 15), D("100")),))
     pricer = BondPricer(s, CAL)

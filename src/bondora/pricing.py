@@ -234,12 +234,17 @@ class BondPricer:
 
     @pinned
     def yield_to_worst(self, settle: date, clean: Decimal) -> tuple[Decimal, date]:
-        """Minimum of yield-to-maturity and yield-to-call over future call dates."""
+        """Minimum of yield-to-maturity and yield-to-call over future call dates.
+
+        A call whose record-date window already contains settlement is not a candidate: its
+        redemption would go to the record-date holder, so a buyer could never receive it."""
         best = (self.yield_from_clean(settle, clean), self.spec.maturity_date)
         for call_date, call_price in self.spec.call_schedule:
             if call_date <= settle:
                 continue
             flows = _truncate_at_call(self.flows, call_date, call_price)
+            if self._is_ex(settle, flows[-1]):
+                continue
             tl = self.timeline(settle, flows)
             with localcontext(CONTEXT):
                 y = solve_yield(tl, clean + tl.accrued, guess=self.spec.coupon_rate)
