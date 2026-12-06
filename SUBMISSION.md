@@ -2,7 +2,7 @@
 **Candidate Name:** Kumar Shreyash<br>
 **Institution & Roll Identifier:** Vellore Institute of Technology, Chennai | 23BCE1882<br>
 **GitHub Repository Link:** https://github.com/KSShreyash/Bondora<br>
-**Target Commit Hash:** 8a81827cb2cd860294d14ff743fd31380f6a225a
+**Target Commit Hash:** 4842b51eca4a4984453bc965a5d33c13588af043
 
 ## 1. Problem Definition
 Counterparties must compute identical settlement amounts while desks reprice whole books. The engine must be exact (paisa-correct), deterministic (identical bits for identical inputs) and fast in bulk
