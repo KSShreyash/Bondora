@@ -18,7 +18,7 @@ across real conventions: day counts, stubs, holidays, amortisation, calls, recor
 **Trade-off:** two engines. Decimal is exact (~1 ms per yield); float64 vectors are ~50x faster but approximate.
 Tests assert agreement ≤1e-10; observed ~1e-14.
 
-## 3. User Interface Design wherever applicable
+## 3. User Interface Design
 A web workbench, opened at localhost:8000 by the one-command run: edit a term sheet and price, yield, risk and cash flows update live. Its centrepiece is a
 draggable price–yield curve with the duration tangent, making convexity visible. A slider shows order-size impact.
 
@@ -61,7 +61,7 @@ Ranges span repeated runs; the digest matches across Windows and Linux.
   (ISIN, settle date) and build them in parallel. Then port the kernel to Numba/Rust and shard books with per-shard digests.
   Long monthly bonds (p99 of 25 ms) would solve in float64 first, then polish with 1–2 Decimal Newton steps.
 
-## 8. AI Assistance Audit Log (Mandatory)
+## 8. AI Assistance Audit Log
 Tools: Claude Code (Anthropic Claude) for implementation and tests; every AI change was test-gated.
 - **Flawed logic (ICMA stubs).** Symptom: Hypothesis found a regular 31 Jan–29 Feb period priced as a stub. Diagnosis: the AI
   stepped notional periods back per coupon, so month-end clamping drifted off the schedule. Fix: the maturity-anchored grid; regression test added.
