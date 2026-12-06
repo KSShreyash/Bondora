@@ -8,7 +8,7 @@
 Counterparties must compute identical settlement amounts while desks reprice whole books. The engine must be exact (paisa-correct), deterministic (identical bits for identical inputs) and fast in bulk
 across real conventions: day counts, stubs, holidays, amortisation, calls, record dates and SEBI XIRR.
 
-## 2. Solution Approach with use case
+## 2. Solution Approach with usecase
 1. `make run` loads term sheets, dealer quotes, a par curve and a holiday calendar.
 2. Bad quotes (crossed, stale, wide, one-sided) are rejected with reasons.
 3. Quoted bonds are marked at mid; yield, risk, yield-to-worst and Z-spread follow.
@@ -18,7 +18,7 @@ across real conventions: day counts, stubs, holidays, amortisation, calls, recor
 **Trade-off:** two engines. Decimal is exact (~1 ms per yield); float64 vectors are ~50x faster but approximate.
 Tests assert agreement ≤1e-10; observed ~1e-14.
 
-## 3. User Interface Design
+## 3. User Interface Design wherever applicable
 A web workbench, opened at localhost:8000 by the one-command run: edit a term sheet and price, yield, risk and cash flows update live. Its centrepiece is a
 draggable price–yield curve with the duration tangent, making convexity visible. A slider shows order-size impact.
 
@@ -31,7 +31,7 @@ draggable price–yield curve with the duration tangent, making convexity visibl
   padded to 480 columns; a log-linear discount curve; a process pool for the exact passes.
 
 ## 5. Invariants, Concurrency & Edge Conditions
-213 tests, Hypothesis-fuzzed over random term sheets (stubs, amortisation, calls, holidays):
+214 tests, Hypothesis-fuzzed over random term sheets (stubs, amortisation, calls, holidays):
 - `dirty == clean + accrued` exactly (fixed-point at 1e-25). Price is decreasing and convex. Round trip < 1e-15.
 - Principal sums to 100%. ICMA period = 1/f exactly. Par bond on a coupon date = outstanding notional.
 - Batch ≈ exact (≤1e-10), and bit-identical under permutation and chunking: column-ordered sums replace `np.sum`, whose pairwise tree depends on width.
@@ -53,7 +53,7 @@ Docker `python:3.11.9-slim` (digest-pinned), NumPy 2.1.3, i5-1135G7 with 8 threa
 | Batch vs exact | 3.2e-15 (price), 1.0e-14 (yield) |
 | 500-bond book | 2.4 s, 3,390 checks, 0 failures |
 
-Ranges span repeated laptop runs. The digest is identical on Windows and in the Linux container.
+Ranges span repeated runs; the digest matches across Windows and Linux.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 - Curves stay float64: market inputs carry about 6 significant digits.
@@ -61,13 +61,11 @@ Ranges span repeated laptop runs. The digest is identical on Windows and in the 
   (ISIN, settle date) and build them in parallel. Then port the kernel to Numba/Rust and shard books with per-shard digests.
   Long monthly bonds (p99 of 25 ms) would solve in float64 first, then polish with 1–2 Decimal Newton steps.
 
-## 8. AI Assistance Audit Log
-Tools: Claude Code (Anthropic Claude) for implementation pairing and test generation; every change test-gated.
-- **ICMA false stubs:** the AI's ACT/ACT ICMA stepped notional periods back per period, making 31 Jan–29 Feb a false stub.
-  Hypothesis caught it; fixed via the maturity-anchored grid.
-- **Wrong reference:** the AI recalled Excel's value as 94.63436122; an independent closed form gave 94.6343616213. Tests now use
-  the documented value plus the closed form.
-- **Hidden non-determinism:** `CashFlow.amount` used the ambient decimal context, so CLI results differed from tests in the 25th
-  digit; the invariant report caught it. Fix: `@pinned` entry points, tested under hostile contexts.
-- **Adversarial review:** an AI review found a fat-finger quote crashing the book and batch yields returning unconverged
-  guesses; both fixed test-first (`tests/test_adversarial.py`).
+## 8. AI Assistance Audit Log (Mandatory)
+Tools: Claude Code (Anthropic Claude) for implementation and tests; every AI change was test-gated.
+- **Flawed logic (ICMA stubs).** Symptom: Hypothesis found a regular 31 Jan–29 Feb period priced as a stub. Diagnosis: the AI
+  stepped notional periods back per coupon, so month-end clamping drifted off the schedule. Fix: the maturity-anchored grid; regression test added.
+- **Incorrect assumption (reference value).** The AI recalled Excel's `PRICE` example as 94.63436122; an independent closed form gave
+  94.6343616213. Fix: tests assert the documented value plus the closed form.
+- **Subtle bug (yield to worst).** Symptom: an unseen 3,000-bond book failed two callables. Diagnosis: a call two days after
+  settlement, inside its record-date window, was treated as the final redemption. Fix: skip such calls; regression test added.

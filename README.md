@@ -34,7 +34,7 @@ With make: `make up`.
 
 The run takes about 30 seconds before the workbench opens:
 
-1. the full test suite: 213 unit, known-value, adversarial and property-based invariant tests
+1. the full test suite: 214 unit, known-value, adversarial and property-based invariant tests
 2. `bondora run`, which prices the 500-instrument sample book in `data/` (quotes, curve,
    holidays) and writes `out/results.csv` and `out/report.json` (3,390 invariant checks
    re-verified on the output)
