@@ -1,7 +1,7 @@
-**Submission Header:** Problem 1 – High-Precision Bond Pricing Engine
-**Candidate Name:** Kumar Shreyash
-**Institution & Roll Identifier:** Vellore Institute of Technology, Chennai | 23BCE1882
-**GitHub Repository Link:** https://github.com/KSShreyash/Bondora
+**Submission Header:** Problem 1 – High-Precision Bond Pricing Engine<br>
+**Candidate Name:** Kumar Shreyash<br>
+**Institution & Roll Identifier:** Vellore Institute of Technology, Chennai | 23BCE1882<br>
+**GitHub Repository Link:** https://github.com/KSShreyash/Bondora<br>
 **Target Commit Hash:** 2db87f22ab148336be35b24b633fb6fcf2db9946
 
 ## 1. Problem Definition
