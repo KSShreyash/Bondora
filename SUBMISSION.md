@@ -19,7 +19,7 @@ across real conventions: day counts, stubs, holidays, amortisation, calls, recor
 Tests assert agreement ≤1e-10; observed ~1e-14.
 
 ## 3. User Interface Design
-A web workbench: edit a term sheet and price, yield, risk and cash flows update live. Its centrepiece is a
+A web workbench, opened at localhost:8000 by the one-command run: edit a term sheet and price, yield, risk and cash flows update live. Its centrepiece is a
 draggable price–yield curve with the duration tangent, making convexity visible. A slider shows order-size impact.
 
 ## 4. System Architecture & Technical Approach

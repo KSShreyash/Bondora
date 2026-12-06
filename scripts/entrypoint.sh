@@ -5,15 +5,21 @@ set -e
 cmd="${1:-demo}"
 [ $# -gt 0 ] && shift
 
+# The shell is PID 1 in the container, which ignores Ctrl+C unless a handler is set.
+# Steps run in the background and are awaited, so Ctrl+C / docker stop end the
+# container immediately (exiting PID 1 stops every process in it).
+trap 'echo; echo "stopped"; exit 130' INT TERM
+step() { "$@" & wait $!; }
+
 demo() {
   echo "== 1/3  invariant and unit test suite =="
-  python -m pytest -q -p no:cacheprovider
+  step python -m pytest -q -p no:cacheprovider
   echo
   echo "== 2/3  price the sample book end-to-end =="
-  python -m bondora run --data data --out out "$@"
+  step python -m bondora run --data data --out out "$@"
   echo
   echo "== 3/3  latency / throughput benchmark =="
-  python -m bondora bench --quick --out out
+  step python -m bondora bench --quick --out out
 }
 
 serve() {

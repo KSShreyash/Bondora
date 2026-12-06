@@ -14,19 +14,25 @@ Bondora has two engines that check each other:
 
 ## Run it (one command)
 
+One command builds the image, runs the test suite, prices the sample book, runs the benchmark, and
+then keeps the web workbench open at <http://localhost:8000> (API docs at `/docs`).
+Press **Ctrl+C** to stop everything. The container removes itself.
+
+Linux, macOS, Git Bash, cmd or PowerShell 7:
+
 ```bash
-make run
-# or, without make:
-docker build -t bondora . && docker run --rm bondora
+docker build -t bondora . && docker run --rm -p 8000:8000 bondora up
 ```
 
-On Windows PowerShell 5.1, which does not support `&&`:
+Windows PowerShell 5.1 (no `&&`):
 
 ```powershell
-docker build -t bondora .; if ($?) { docker run --rm bondora }
+docker build -t bondora .; if ($?) { docker run --rm -p 8000:8000 bondora up }
 ```
 
-This builds a digest-pinned image and runs, end to end, in about 1 minute:
+With make: `make up`.
+
+The run takes about 30 seconds before the workbench opens:
 
 1. the full test suite: 213 unit, known-value, adversarial and property-based invariant tests
 2. `bondora run`, which prices the 500-instrument sample book in `data/` (quotes, curve,
@@ -34,17 +40,9 @@ This builds a digest-pinned image and runs, end to end, in about 1 minute:
    re-verified on the output)
 3. `bondora bench --quick`, which reports latency percentiles and throughput
 
-**Everything plus the web workbench, in one command.** Runs the same three steps, then keeps the UI
-open at <http://localhost:8000> (API docs at `/docs`) until you press Ctrl+C:
-
-```bash
-docker build -t bondora . && docker run --rm -p 8000:8000 bondora up      # bash, cmd, PowerShell 7
-```
-```powershell
-docker build -t bondora .; if ($?) { docker run --rm -p 8000:8000 bondora up }   # Windows PowerShell 5.1
-```
-
-`make up` does the same.
+**For automated evaluation (exits when done, no web server):** `make run`, or
+`docker build -t bondora . && docker run --rm bondora`
+(PowerShell 5.1: `docker build -t bondora .; if ($?) { docker run --rm bondora }`).
 
 Other entry points:
 
